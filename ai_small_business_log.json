@@ -1980,5 +1980,27 @@
       "applicability": 12,
       "reliability": 10
     }
+  },
+  {
+    "date": "2026-11-29",
+    "date_display": "2026.11.29",
+    "company_name": "記事から確認できません",
+    "headline": "メールで届く検査PDFを自動読み取りし、Google Sheetsに整理する食品品質管理AIワークフロー",
+    "title": "Food Production Lab Results Automation with Make, ...",
+    "url": "https://www.atomicactions.io/case-study/food-production-lab-results-automation-make-openai-google-sheets",
+    "article_filename": "2026-11-29.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-11-29.html",
+    "search_query": "\"OpenAI API\" workflow automation case study",
+    "selection_reason": "優先したのは、本文を読めば『入力→AI処理→出力→人間の最終作業』が具体的に見えそうで、かつ個人・小規模でも再現しやすい候補です。2はMake/OpenAI/Sheets/Gmail/Driveの組み合わせが明確で、実務フローの再現性が高いです。0はOpenAI APIとPython、CRM、チャットボット、複雑処理が見えており、SaaS内の実用ワークフローが読めそうです。1は低コード自動化にAI検証とGPT-4.0を組み合わせた研究・実装寄りで、具体ワークフローの確認価値があります。3はOpenAI統合の実例集で、どの業務にどう組み込んだかの詳細が本文にある可能性が高いです。4は一般論寄りですが、AI agent workflowの実装ガイドとして、実務ワークフローの分解・設計パターンを拾える可能性があるため候補に入れました。",
+    "adoption_score": 80,
+    "workflow_signature": "受信したPDF lab報告書→AIでOCR・項目抽出・多ページ判定・動的分類→Google Sheets登録とDrive保存、例外は手動レビュー",
+    "evaluation_reason": "入力（メール添付のPDF/スキャン文書）、AI処理（OCR、構造化抽出、多ページ・例外判定、動的マッピング）、出力（Sheets登録、Drive保存、検索可能化）が本文から明確に確認でき、実運用のワークフローとして具体性が高いです。Make/OpenAI/Google Sheets/Drive/Gmailという一般的な構成で、個人や中小企業でも再現しやすく、メール起点の文書処理自動化として横展開もしやすいです。食品品質管理という用途は狭いものの、非構造化PDFの抽出・記録・例外分岐という構造自体は請求書、検査票、申請書、納品書などに転用可能です。定量成果もあり実装の存在感は十分ですが、本文はケーススタディ寄りで広告色もあるため信頼性は満点ではありません。過去事例とは入力・処理・出力の組み合わせが十分異なり、重複とは見なしません。",
+    "score_detail": {
+      "specificity": 23,
+      "reproducibility": 19,
+      "usefulness": 21,
+      "applicability": 12,
+      "reliability": 5
+    }
   }
 ]

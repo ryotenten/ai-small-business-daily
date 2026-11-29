@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>メールで届く検査PDFを自動読み取りし、Google Sheetsに整理する食品品質管理AIワークフロー | AI Small Business Daily</title>
+<meta name="description" content="食品の検査結果がメール添付のPDFで届くたびに、担当者が開いて内容を確認し、数値をスプレッドシートへ転記する作業は手間がかかります。この記事の事例では、その流れをAIと自動化ツールで置き換え、受信メールからPDFを読み取り、必要な項目を抜き出してGoogle Sheetsへ保存する仕組みを作っていま">
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --text: #202124;
+  --sub: #666a70;
+  --line: #dedfd9;
+  --accent: #1f5d50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+a { color: var(--accent); }
+.wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.site-header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+main { padding: 34px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 46px);
+  margin-bottom: 24px;
+}
+.date {
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 20px;
+}
+h2 {
+  font-size: 20px;
+  margin: 38px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+p { margin: 0 0 16px; }
+.meta {
+  padding: 16px 18px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.source {
+  word-break: break-all;
+}
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.article-list li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.article-list li:first-child { border-top: 0; }
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-list a:hover { text-decoration: underline; }
+footer {
+  padding: 30px 0 50px;
+  color: var(--sub);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;">AI SMALL BUSINESS DAILY</a></p>
+    <p class="tagline">仕事や暮らしで真似できる、実践的なAIワークフロー集。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="date">2026.11.29</div>
+    <h1>メールで届く検査PDFを自動読み取りし、Google Sheetsに整理する食品品質管理AIワークフロー</h1>
+
+    <div class="meta">
+      <strong>事業者：</strong>記事から確認できません<br>
+      <strong>業種：</strong>食品製造の品質管理・検査結果の集約<br>
+      <strong>規模：</strong>記事から確認できません
+    </div>
+
+    <h2>今回の事例</h2>
+    <p>食品の検査結果がメール添付のPDFで届くたびに、担当者が開いて内容を確認し、数値をスプレッドシートへ転記する作業は手間がかかります。この記事の事例では、その流れをAIと自動化ツールで置き換え、受信メールからPDFを読み取り、必要な項目を抜き出してGoogle Sheetsへ保存する仕組みを作っています。さらに、スキャンPDFのOCRや、複数製品が載った報告書の判定、製品マッピングの自動参照も組み込まれています。</p>
+
+    <h2>どんな課題があったのか</h2>
+    <p>記事では、品質保証チームがメールで届く食品検査レポートを手作業で処理していたことが課題として挙げられています。PDFの形式が統一されておらず、複数の検体が1つの報告書に入っていることもあり、担当者が内容を解釈してスプレッドシートへ転記する必要がありました。加えて、スキャンされた生産関連PDFは検索しにくく、整理にも手間がかかっていたとされています。</p>
+
+    <h2>AIをどう活用したのか</h2>
+    <p>入力</p><p>- メールで届く食品の検査結果PDF、またはスキャンされた生産関連PDF</p><p>- Google Sheets上の製品マッピングやカテゴリ情報</p><p>↓</p><p>AIによる処理</p><p>- OpenAI APIでPDFから検査データを抽出し、構造化</p><p>- 複数の検体が含まれるPDFを検知してレビュー対象としてフラグ付け</p><p>- 既存のマッピング情報を参照しながら、製品名やカテゴリを動的に割り当て</p><p>- 2023〜2024年のデータをもとに「Analysegrund」や「Produktkategorisierung」を補完する推定処理</p><p>↓</p><p>次のシステム・処理</p><p>- Makeでメール受信を監視</p><p>- Google Sheetsに行として書き込み、タイムスタンプや補完済み項目を付与</p><p>- OCRでスキャンPDFを検索可能な文書に変換し、Google Driveへ保存</p><p>- メールメタデータを構造化テーブルに記録・アーカイブ</p><p>↓</p><p>出力</p><p>- 品質管理ログ用のGoogle Sheetsに整理された検査結果</p><p>- 検索可能になったPDFとリンク付きの保存ファイル</p><p>- レビューが必要な案件のフラグ</p><p>↓</p><p>人間による確認・最終作業</p><p>- QA担当者がフラグ付きの例外案件を確認</p><p>- マッピングシートやボタン操作で必要に応じて手動修正・再処理</p><p>- 最終的な品質判断やコンプライアンス確認は人が行う</p><p>この記事でAIが担っているのは、抽出、分類、推定、検索しやすい形への整形です。人間は例外処理、最終確認、運用ルールの管理を担当しています。</p>
+
+    <h2>どんな効果があったのか</h2>
+    <p>記事では、手作業の入力が減り、毎週の作業時間を削減できたとされています。検査結果が数分でQA担当者に届くようになり、データの正確性と監査対応性も向上したと説明されています。さらに、90%超のパース成功率、100ページを超えるスキャンPDFの検索化、手入力の削減が成果として挙げられています。</p>
+
+    <h2>なぜこのAI活用が有効だったのか</h2>
+    <p>この仕組みが有効だった理由は、入力元が「メール添付PDF」と比較的明確で、処理対象が繰り返し発生する定型業務だったからだと考えられます。AIに自由に判断させるのではなく、抽出・整形・マッピング・例外フラグという役割に分けたことで、精度と運用しやすさの両方を確保しやすかったはずです。さらに、Google Sheetsを中継点にして人間がルールを更新できる設計が、現場での維持管理に向いています。これは記事の事実そのものではなく、事例から読み取れる設計上の強みです。</p>
+
+    <h2>この事例から学べること</h2>
+    <p>- PDFの内容をそのまま人に読ませるのではなく、まず構造化して表に落とすと再利用しやすい</p><p>- すべて自動化せず、例外だけをフラグ付けすると現場運用に載せやすい</p><p>- マッピング情報を別シートで管理すると、業務ルール変更に追従しやすい</p><p>- OCRを組み合わせると、検索できないスキャン文書も扱える</p><p>- 受信→抽出→保存→確認の流れを分けると、後から改善しやすい</p>
+
+    <h2>自分で作るなら？・どう応用できる？</h2>
+    <p>自分で作るなら、次のような構成が考えられます。</p><p>1. GmailやOutlookで特定ラベルのメール、または添付ファイルを取得する</p><p>2. PDFをOpenAI APIやPythonで解析し、必要項目をJSON化する</p><p>3. Google SheetsやExcel、Notion、Airtableに保存する</p><p>4. 例外案件だけSlackやメールで通知する</p><p>5. 担当者が表を見て最終確認し、必要なら手動修正する</p><p>仕事への応用例</p><p>- 品質管理: 検査報告書PDFから品目名、ロット番号、判定結果、数値を抽出し、Google Sheetsに蓄積する</p><p>- 経理・総務: 請求書PDFから請求先、金額、支払期日を取り出して台帳へ保存し、期限切れだけ通知する</p><p>- 営業事務: 見積依頼メールの添付PDFから会社名、案件名、納期を抜き出してCRMに登録する</p><p>- 監査・法務補助: 契約書や確認書の特定条項を抽出し、チェックリスト表に転記する</p><p>プライベート応用例</p><p>- 住宅設備の見積書PDFを保存し、工事内容・金額・保証期間を一覧化する</p><p>- 健康診断結果PDFから数値だけを抜き出して、年ごとの推移表にする</p><p>- 子どもの学校から届く案内PDFを要点抽出し、締切や持ち物だけカレンダーに入れる</p><p>実装は、MakeやZapierでメール受信を起点にし、PDF抽出はOpenAI APIまたはPython、保存先はGoogle Sheets、通知はSlackかGmailが扱いやすいです。</p>
+
+    <h2>確認できない点・注意点</h2>
+    <p>記事からは、具体的なプロンプト設計、抽出精度の評価方法、例外時の再処理フロー、コストは確認できません。また、元データがPDFである以上、OCR誤認識や抽出ミスの可能性があり、数値やカテゴリは人間の確認が必要です。製品マッピングやカテゴリ推定は運用ルールに依存するため、誤った分類が監査や品質判断に影響する恐れがあります。個人情報や機密情報を含むメール・PDFを扱う場合は、保存先の権限管理とログ管理も必須です。</p>
+
+    <h2>参考記事</h2>
+    <p>Food Production Lab Results Automation with Make, ...</p>
+    <p class="source">
+      <a href="https://www.atomicactions.io/case-study/food-production-lab-results-automation-make-openai-google-sheets"
+         target="_blank" rel="noopener noreferrer">
+        https://www.atomicactions.io/case-study/food-production-lab-results-automation-make-openai-google-sheets
+      </a>
+    </p>
+
+    <p class="note">
+      ※この記事は公開されている参考記事をAIで整理・分析したものです。
+      確認できない情報は推測せず、応用アイデアは考察として記載しています。
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">AI Small Business Daily</div>
+</footer>
+</body>
+</html>
