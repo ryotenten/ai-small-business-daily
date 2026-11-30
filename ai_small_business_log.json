@@ -2002,5 +2002,27 @@
       "applicability": 12,
       "reliability": 5
     }
+  },
+  {
+    "date": "2026-11-30",
+    "date_display": "2026.11.30",
+    "company_name": "Jaideep Parashar / ReThynk AI",
+    "headline": "ChatGPTで「戦略思考」を自動化する：ReThynk AIの事業設計ワークフロー",
+    "title": "How I Used ChatGPT to Automate My Business Strategy",
+    "url": "https://dev.to/jaideepparashar/how-i-used-chatgpt-to-automate-my-business-strategy-1ab2",
+    "article_filename": "2026-11-30.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-11-30.html",
+    "search_query": "\"how I use ChatGPT\" automate work",
+    "selection_reason": "0は『AI workflow automation』を仕事にする話で、Gmail/Zapier/Make/n8nなど実装寄りの具体例に展開される可能性が高いです。2は『業務の自動化を受託した』体験談で、実際のワークフロー設計やツール選定が本文にありそうです。10は『毎日どうChatGPTを使っているか』の個人実践で、再現可能な日常/仕事フローが見つかる期待があります。1はExcelダッシュボード自動化で、表計算×AIの具体ワークフローとして有用そうです。12はChatGPTをビジネス戦略に使う実践で、入力→AI処理→意思決定出力の流れが具体化されている可能性があります。",
+    "adoption_score": 77,
+    "workflow_signature": "事業目標・市場情報→AIで戦略案の構造化・比較・ロードマップ化→施策計画・実行パイプライン作成",
+    "evaluation_reason": "本文から、実際にChatGPTへ事業目標を渡して6か月ロードマップ、競合分析、価値階層、メール施策などを生成させ、それを戦略設計と実行計画に使っている流れが確認できる。入力→AI処理→出力が比較的明確で、一般的なLLMと周辺ツールで再現しやすい。問い合わせ対応や文書要約のような単発自動化ではなく、戦略思考の構造化という点で応用範囲も広い。定量成果や検証手順は薄いが、実運用の記述があり、広告一辺倒ではないため採用可。過去事例のどれとも主入力・主要処理・後続出力が完全一致するわけではない。",
+    "score_detail": {
+      "specificity": 20,
+      "reproducibility": 20,
+      "usefulness": 17,
+      "applicability": 12,
+      "reliability": 8
+    }
   }
 ]
