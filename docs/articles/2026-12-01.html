@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8nでAIエージェントを作るときの基本形: 1つの判断をAIに任せ、周辺はルールで固める | AI Small Business Daily</title>
+<meta name="description" content="この記事の元投稿は、「AIエージェントを業務全体に入れたいが、どう設計すべきか」をn8nで相談したものです。回答では、最初から大きな自動化を作るのではなく、1つの判断だけをAIに任せ、前後は検証可能なワークフローにする考え方が示されています。実際の事例として確認できるのは、n8n上でAIモデルと外部">
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --text: #202124;
+  --sub: #666a70;
+  --line: #dedfd9;
+  --accent: #1f5d50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+a { color: var(--accent); }
+.wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.site-header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+main { padding: 34px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 46px);
+  margin-bottom: 24px;
+}
+.date {
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 20px;
+}
+h2 {
+  font-size: 20px;
+  margin: 38px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+p { margin: 0 0 16px; }
+.meta {
+  padding: 16px 18px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.source {
+  word-break: break-all;
+}
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.article-list li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.article-list li:first-child { border-top: 0; }
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-list a:hover { text-decoration: underline; }
+footer {
+  padding: 30px 0 50px;
+  color: var(--sub);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;">AI SMALL BUSINESS DAILY</a></p>
+    <p class="tagline">仕事や暮らしで真似できる、実践的なAIワークフロー集。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="date">2026.12.01</div>
+    <h1>n8nでAIエージェントを作るときの基本形: 1つの判断をAIに任せ、周辺はルールで固める</h1>
+
+    <div class="meta">
+      <strong>事業者：</strong>記事から確認できません<br>
+      <strong>業種：</strong>業務ワークフロー自動化（顧客対応、メール返信、リード管理、CRM更新などの一般論）<br>
+      <strong>規模：</strong>記事から確認できません
+    </div>
+
+    <h2>今回の事例</h2>
+    <p>この記事の元投稿は、「AIエージェントを業務全体に入れたいが、どう設計すべきか」をn8nで相談したものです。回答では、最初から大きな自動化を作るのではなく、1つの判断だけをAIに任せ、前後は検証可能なワークフローにする考え方が示されています。実際の事例として確認できるのは、n8n上でAIモデルと外部ツールをつなぎ、業務の一部を自動化するための設計方針です。</p>
+
+    <h2>どんな課題があったのか</h2>
+    <p>元記事から確認できる課題は、業務向けのAIエージェントをどう安全に運用するか、という点です。特に、どのモデルを使うか、どう記憶を持たせるか、どう外部アプリとつなぐか、どこで人間が確認するかが課題として挙がっています。最初から20ノード規模の複雑なワークフローを作ると、AI部分の妥当性を検証する前に全体が複雑化する、という懸念も示されています。</p>
+
+    <h2>AIをどう活用したのか</h2>
+    <p>入力</p><p>- チャット、Webhook、スケジュール、Slack/Gmailなどのトリガーで受けた問い合わせや業務データ</p><p>- 必要に応じて、Postgres/Redis/Mongoなどに保存した会話状態</p><p>- RAGが必要な場合は、Pinecone/Qdrant/Weaviate/Chromaなどのベクターデータベースから取得した関連情報</p><p>↓</p><p>AIによる処理</p><p>- GPT、Claude、Geminiなどのモデルで分類、要約、返信文生成、判断補助を行う</p><p>- 何をするかはAIに任せるが、何を入力として渡すか、どの形式で出力させるかはワークフロー側で制御する</p><p>- Claudeは、JSONなどの構造化出力やツール呼び出しの形式に合わせやすい、という意見が述べられている</p><p>↓</p><p>次のシステム・処理</p><p>- n8nの分岐で、検証ルールに合うか確認</p><p>- 失敗時はリトライやエラーワークフローへ送る</p><p>- 必要ならサブワークフローをツールとして呼ぶ</p><p>- ログにプロンプトと出力を保存してデバッグ可能にする</p><p>↓</p><p>出力</p><p>- CRM更新、返信案、タスク振り分け、顧客対応文、要約結果など</p><p>↓</p><p>人間による確認・最終作業</p><p>- 重要な返信や外部送信は、人間がレビューして承認する</p><p>- 特に顧客連絡や機微な操作では、人間の承認を挟んでから実行する</p><p>このワークフローでAIが担当するのは、主に分類、要約、文章生成、判断補助、関連情報の検索です。ワークフロー側は、入力検証、許可された操作の制御、例外処理、承認フローを担当します。</p>
+
+    <h2>どんな効果があったのか</h2>
+    <p>元記事には売上やコスト削減の数値はありません。確認できる効果としては、顧客対応やメール返信、CRM更新などの作業を半自動化できること、重要な操作を人間承認付きで進められること、そして小さく始めることで検証と改善をしやすくなることが挙げられます。</p>
+
+    <h2>なぜこのAI活用が有効だったのか</h2>
+    <p>この設計が有効だと考えられる理由は、AIに全工程を丸投げせず、判断が必要な部分だけを任せているからです。周辺処理をルール化すると、誤動作を減らしやすく、ログや承認で運用の透明性も保ちやすくなります。これは元記事の事実というより、紹介されている構成から見える実装上の利点です。</p>
+
+    <h2>この事例から学べること</h2>
+    <p>- まずは1つの判断だけをAI化するのが現実的です。分類、返信案作成、要約、振り分けのいずれか1つから始めると検証しやすいです。</p><p>- AIの性能より、入力の整形と出力の検証が重要です。前後をルールで固めるほど運用しやすくなります。</p><p>- 人間承認は失敗の保険であるだけでなく、チームの信頼を作るためにも有効です。</p><p>- 記憶はノード内だけに持たせず、DBや外部ストアに置くほうが業務用途では扱いやすいです。</p><p>- 最初は1トリガー→1AIノード→1出力で完成させ、その後に拡張するのが再現しやすい進め方です。</p>
+
+    <h2>自分で作るなら？・どう応用できる？</h2>
+    <p>仕事への応用例:</p><p>1. 問い合わせメールの一次分類</p><p>- 入力: Gmailの受信メール本文</p><p>- 処理: AIが「緊急」「請求」「技術質問」「営業」などに分類し、要点を要約</p><p>- 出力: Google SheetsやCRMにカテゴリと要約を保存</p><p>- 次の処理: Slackで担当者へ通知</p><p>- 人間: 最終返信は担当者が確認して送信</p><p>2. 商談メモからCRM更新</p><p>- 入力: 商談メモ、議事録、音声文字起こし</p><p>- 処理: AIが会社名、担当者名、課題、次回アクションを抽出</p><p>- 出力: HubSpotやSalesforceの項目に反映</p><p>- 人間: 抽出ミスがないか確認して保存</p><p>3. 社内申請の仕分けと下書き</p><p>- 入力: フォーム送信内容</p><p>- 処理: AIが申請内容を分類し、不足項目を指摘、返答文案を作成</p><p>- 出力: NotionやGoogle Sheetsに記録し、Slackで担当部門へ通知</p><p>- 人間: 承認前のチェックを行う</p><p>4. サポート返信のドラフト作成</p><p>- 入力: 問い合わせ内容とFAQ</p><p>- 処理: AIが関連FAQを参照し、返信草案を生成</p><p>- 出力: Gmail下書きやチケットシステムに保存</p><p>- 人間: 顧客へ送る前に内容を確認</p><p>個人利用の応用例:</p><p>1. 受信メールの自動仕分け</p><p>- 入力: Gmailの未読メール</p><p>- 処理: AIが重要度と要対応かどうかを判定</p><p>- 出力: スプレッドシートやメモアプリに一覧化</p><p>- 人間: 返信優先度だけ確認</p><p>2. 家計関連のレシート整理</p><p>- 入力: レシート画像</p><p>- 処理: AIが店舗名、金額、日付を抽出</p><p>- 出力: Google Sheetsへ記録</p><p>- 人間: 不明瞭な明細だけ確認</p><p>3. 学習メモの要約</p><p>- 入力: 読書メモや講義メモ</p><p>- 処理: AIが要点を3行で要約し、次に覚えるべき項目を抽出</p><p>- 出力: NotionやObsidianに保存</p><p>- 人間: 後で見返して追記</p><p>実装イメージとしては、n8n、Zapier、Makeのようなワークフロー基盤に、OpenAI APIやClaude、Google Sheets、Gmail、Slackを組み合わせる形が作りやすいです。最初は「1トリガー→1AI判断→1保存→1通知」の最小構成で十分です。</p>
+
+    <h2>確認できない点・注意点</h2>
+    <p>- この記事からは、実際にどの企業や個人が本番運用したのかは確認できません。</p><p>- 具体的な導入効果、費用、処理件数、精度は確認できません。</p><p>- どの業務で必ず成果が出るかは断定できません。</p><p>- 個人情報、機密情報、顧客対応、金銭に関わる操作は、人間確認なしで自動化しないほうが安全です。</p><p>- 外部APIは失敗することがあるため、リトライ、エラーハンドリング、ログ保存が必要です。</p><p>- AIの出力は誤分類や誤要約があり得るため、重要な判断は検証工程を挟む必要があります。</p>
+
+    <h2>参考記事</h2>
+    <p>How can I build an AI agent using n8n for business ...</p>
+    <p class="source">
+      <a href="https://community.n8n.io/t/how-can-i-build-an-ai-agent-using-n8n-for-business-workflow-automation/294780?tl=en"
+         target="_blank" rel="noopener noreferrer">
+        https://community.n8n.io/t/how-can-i-build-an-ai-agent-using-n8n-for-business-workflow-automation/294780?tl=en
+      </a>
+    </p>
+
+    <p class="note">
+      ※この記事は公開されている参考記事をAIで整理・分析したものです。
+      確認できない情報は推測せず、応用アイデアは考察として記載しています。
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">AI Small Business Daily</div>
+</footer>
+</body>
+</html>

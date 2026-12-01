@@ -2024,5 +2024,27 @@
       "applicability": 12,
       "reliability": 8
     }
+  },
+  {
+    "date": "2026-12-01",
+    "date_display": "2026.12.01",
+    "company_name": "記事から確認できません",
+    "headline": "n8nでAIエージェントを作るときの基本形: 1つの判断をAIに任せ、周辺はルールで固める",
+    "title": "How can I build an AI agent using n8n for business ...",
+    "url": "https://community.n8n.io/t/how-can-i-build-an-ai-agent-using-n8n-for-business-workflow-automation/294780?tl=en",
+    "article_filename": "2026-12-01.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-01.html",
+    "search_query": "\"AI agent\" practical workflow business",
+    "selection_reason": "本文を読む価値が高い順に、具体的な入力→AI処理→出力→人手確認の流れが想像しやすく、n8n/Power Automate/Python/APIなど再現性の高い構成が見える候補を選びました。0はPDF処理・音声入力・n8n・Python・Geminiが含まれ個人/小規模での応用余地が大きいです。1はn8nとOpenAI APIで複数エージェントを中央制御する実装系で、ワークフロー設計を詳しく拾える可能性が高いです。10はOpenAI Agents SDKの実装例として、ツール呼び出しや複数エージェント連携の具体例が得られそうです。4はn8nでの業務自動化を“分類・返信・要約・振り分け”の粒度で議論していそうで、小規模再現に向きます。12はOpenAI×Power Automate Desktopの組み合わせで、Excel/業務PC操作を含む現実的な自動化ワークフローを確認できそうです。",
+    "adoption_score": 82,
+    "workflow_signature": "業務イベント/問い合わせ→AIで分類・要約・下書き生成→承認後にCRM/各業務ツールへ記録・送信",
+    "evaluation_reason": "n8nを使ったAI業務自動化の基本形が、本文中でかなり具体的に確認できます。入力はチャット・Webhook・メール・スケジュールなどの業務トリガー、AIの処理は分類・要約・抽出・下書き生成・ツール選択、出力はCRM更新、通知、返信、タスク実行です。さらに、memoryの外部保存、RAG、ガードレール、承認フロー、リトライ、ログ管理といった運用要件まで触れており、個人や中小企業が一般的なAPI/DB/n8nで再現しやすい内容です。メール対応、リード管理、社内タスク、文書処理などへ横展開しやすく、実用性も高いです。一方で本文はコミュニティ回答中心で、実運用の定量成果や検証済み事例というより設計ガイド寄りのため、信頼性はやや控えめにしています。重複判定についても、過去事例の多くはメール要約やSheets連携など個別用途ですが、本件は『AIエージェントをn8nで業務に組み込む設計原則』が主眼で、入力・処理・出力の組み合わせは完全一致ではありません。",
+    "score_detail": {
+      "specificity": 21,
+      "reproducibility": 22,
+      "usefulness": 21,
+      "applicability": 13,
+      "reliability": 5
+    }
   }
 ]
