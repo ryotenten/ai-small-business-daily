@@ -2046,5 +2046,27 @@
       "applicability": 13,
       "reliability": 5
     }
+  },
+  {
+    "date": "2026-12-03",
+    "date_display": "2026.12.03",
+    "company_name": "記事から確認できません",
+    "headline": "OpenAI Codex業務自動化でつまずかないための7つの設計ポイント",
+    "title": "OpenAI Codex業務自動化で陥りがちな7つの罠と解決方法",
+    "url": "https://zenn.dev/kenji_harada/articles/openai-codex-7",
+    "article_filename": "2026-12-03.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-03.html",
+    "search_query": "site:zenn.dev AI OpenAI 自動化 業務",
+    "selection_reason": "本文確認の価値が高い順に、実際のAIワークフロー設計や再現可能な個人/小規模向け実践に近いものを優先しました。0はChatGPT/Zapier/Make/n8nを使う仕事の自動化文脈があり、具体例が出やすい。2は『業務のどこを自動化するか』を選ぶ実務者視点で、具体ワークフローや導入プロセスが期待できる。8は個人向けの生産性ワークフロー実装の可能性が高い。13は実際に使っている自作ワークフローの内容が出やすく、再現可能な具体例の候補。18はCodexを使った業務自動化の失敗・解決策に焦点があり、単なる紹介よりワークフロー設計の実務知見が拾える可能性が高いです。",
+    "adoption_score": 76,
+    "workflow_signature": "業務依頼やメール→AIで要約・分類・リスク/品質チェック→運用ルールに沿って自動化設計・監査・通知",
+    "evaluation_reason": "本文から、業務自動化で失敗しがちな論点を7つに整理し、目標設定・権限管理・品質担保・可搬性・コスト・監査・定着という実務上のチェックリストとして使えることが確認できます。入力と出力の具体的な個別業務フローは薄いものの、『自動化を設計・運用する際の失敗回避フレーム』としては再現しやすく、メール/問い合わせ/文書処理など多くの自動化案件に横展開可能です。実装コードや定量成果は乏しいため高得点まではいきませんが、長期保存価値は十分あるため採用します。",
+    "score_detail": {
+      "specificity": 15,
+      "reproducibility": 19,
+      "usefulness": 18,
+      "applicability": 14,
+      "reliability": 10
+    }
   }
 ]
