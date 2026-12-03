@@ -2068,5 +2068,27 @@
       "applicability": 14,
       "reliability": 10
     }
+  },
+  {
+    "date": "2026-12-04",
+    "date_display": "2026.12.04",
+    "company_name": "記事から確認できません",
+    "headline": "小規模事業者向け、問い合わせ・見積・請求の“1手前”をAIで自動化する6つのワークフロー",
+    "title": "AI Agents for Small Business: 6 Workflows Worth Automating",
+    "url": "https://www.nocode.mba/articles/ai-agents-small-business-workflows",
+    "article_filename": "2026-12-04.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-04.html",
+    "search_query": "\"AI agent\" practical workflow business",
+    "selection_reason": "上位は、本文を読めば『入力→AI処理→出力→人間の最終作業』が具体的に追えそうで、しかも小規模でも再現しやすい候補を優先しました。8は小規模事業向けの実用ワークフローに直結しそう、7は注文確認・サポートチケット・CRM更新など具体的な業務例が出そう、5は実装寄りの個人/少人数向けアプリ事例でワークフロー把握に向くためです。0は実装ガイドとして汎用的な設計パターンが得られそうで、4は業務プロセスの動的分岐や判断を含む説明が期待でき、応用範囲が広いと判断しました。SEO色の強い比較記事や一般論は相対的に下げました。",
+    "adoption_score": 84,
+    "workflow_signature": "問い合わせ・フォーム・文書→AIで分類・要約・下書き生成→CRM/台帳登録と人手承認",
+    "evaluation_reason": "本文で、6つの具体的なワークフロー（リード選別、受信箱の振り分け、面談後フォロー、請求書/見積書抽出、顧客フィードバック要約、在庫/配送例外検知）と、それぞれのトリガー・AI処理・出力・人手承認の位置づけが明確に示されており、再現性が高いです。特に「読んで→要約/抽出/下書き→既存ツールへ反映→重要操作は人が承認」という構造は、営業・CS・経理・運用など多領域へ横展開しやすく、長期保存価値があります。具体的な実装上の注意（権限を絞る、例外処理、承認必須、エッジケース検証、コスト試算）もあり、単なる概念論ではありません。定量成果はないものの、実務での使い方が十分に確認できるため信頼性も高めに評価します。過去保存事例と比べても、入力・AI処理・出力の組み合わせは明確に異なり、重複扱いにはしません。",
+    "score_detail": {
+      "specificity": 22,
+      "reproducibility": 22,
+      "usefulness": 19,
+      "applicability": 13,
+      "reliability": 8
+    }
   }
 ]
