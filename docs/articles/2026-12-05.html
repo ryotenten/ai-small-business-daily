@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Sheetsの新規行をきっかけにGmailを自動送信するワークフロー | AI Small Business Daily</title>
+<meta name="description" content="この事例は、スプレッドシートへの新規入力を起点にして、Gmailでのメール送信やメール内容の保存を自動化するものです。手作業での転記や定型メール送信を減らし、データ管理と連絡業務をつなげるのが狙いです。参考記事では、Makeを使ってGoogle SheetsとGmailを連携し、メール送信・メール保">
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --text: #202124;
+  --sub: #666a70;
+  --line: #dedfd9;
+  --accent: #1f5d50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+a { color: var(--accent); }
+.wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.site-header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+main { padding: 34px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 46px);
+  margin-bottom: 24px;
+}
+.date {
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 20px;
+}
+h2 {
+  font-size: 20px;
+  margin: 38px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+p { margin: 0 0 16px; }
+.meta {
+  padding: 16px 18px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.source {
+  word-break: break-all;
+}
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.article-list li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.article-list li:first-child { border-top: 0; }
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-list a:hover { text-decoration: underline; }
+footer {
+  padding: 30px 0 50px;
+  color: var(--sub);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;">AI SMALL BUSINESS DAILY</a></p>
+    <p class="tagline">仕事や暮らしで真似できる、実践的なAIワークフロー集。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="date">2026.12.05</div>
+    <h1>Google Sheetsの新規行をきっかけにGmailを自動送信するワークフロー</h1>
+
+    <div class="meta">
+      <strong>事業者：</strong>記事から確認できません<br>
+      <strong>業種：</strong>Google SheetsとGmailを連携した業務自動化<br>
+      <strong>規模：</strong>記事から確認できません
+    </div>
+
+    <h2>今回の事例</h2>
+    <p>この事例は、スプレッドシートへの新規入力を起点にして、Gmailでのメール送信やメール内容の保存を自動化するものです。手作業での転記や定型メール送信を減らし、データ管理と連絡業務をつなげるのが狙いです。参考記事では、Makeを使ってGoogle SheetsとGmailを連携し、メール送信・メール保存・添付ファイル保存などのワークフローを作れることが示されています。</p>
+
+    <h2>どんな課題があったのか</h2>
+    <p>元記事から確認できる課題は、Google SheetsとGmailを別々に使っているために発生する手作業です。たとえば、新しい行が追加されるたびにメールを手で送る、受信したメールの内容を表に手入力する、添付ファイルを別途保存するといった作業が想定されています。ただし、どの企業で、どの業務で使われていたかは記事からは確認できません。</p>
+
+    <h2>AIをどう活用したのか</h2>
+    <p>【元記事で確認できるワークフロー】</p><p>入力: Google Sheetsの新しい行、またはGmailで受信したメール</p><p>↓</p><p>処理: Makeでトリガーを検知し、条件に応じてGmail送信、スプレッドシートへの追記、添付ファイルの保存を実行</p><p>↓</p><p>次のシステム・処理: Google Sheets、Gmail、Google Drive</p><p>↓</p><p>出力: 新規行に応じたGmail送信、メール内容のシート保存、添付ファイルのDrive保存</p><p>↓</p><p>人間による確認・最終作業: メール本文や宛先の確認、保存された内容のチェック、運用ルールの調整</p><p>元記事では、AIそのものの詳細な役割は明記されていません。検索結果の説明には「AI automation」「workflows and agents」という語がありますが、本文からは、どの工程でAIが分類・要約・生成を担ったかは確認できません。したがって、この事例の中心は、Makeによる業務フロー自動化です。</p>
+
+    <h2>どんな効果があったのか</h2>
+    <p>元記事で確認できる効果は、手作業の削減、ワークフローの効率化、リアルタイムなデータ同期、メール対応の見落とし防止です。特に、Google Sheetsの更新をきっかけに自動でGmailを送れるため、定型連絡のスピードが上がります。また、メール内容や添付ファイルを自動保存できるため、記録漏れや転記ミスの低減が見込めます。ただし、数値的な成果は記事からは確認できません。</p>
+
+    <h2>なぜこのAI活用が有効だったのか</h2>
+    <p>このワークフローが有効なのは、入力元をGoogle Sheetsに集約し、そこからメール送信や保存処理へ分岐させているためです。分析として言えば、情報の起点を1つにすると自動化しやすく、ルール化しやすいからです。さらに、GmailとSheetsのような日常業務で使うツール同士をつなぐことで、導入後も運用を続けやすい構成になっています。</p>
+
+    <h2>この事例から学べること</h2>
+    <p>再利用しやすいポイントは、&quot;表に追加されたら何をするか&quot;を定義することです。たとえば、顧客情報、問い合わせ、申請、注文など、行単位で管理できるデータは自動化に向いています。もう1つは、AIや自動化に全部を任せるのではなく、送信や保存のような機械的作業を先に自動化し、最後の確認だけ人が行う形にすると実運用しやすいことです。</p>
+
+    <h2>自分で作るなら？・どう応用できる？</h2>
+    <p>【自分で作るならの基本構成】</p><p>1. Google Sheetsに入力フォーム代わりの表を作る</p><p>2. MakeやZapierで「新しい行」をトリガーにする</p><p>3. 必要ならChatGPT/OpenAI APIで本文案を生成する</p><p>4. Gmailで送信し、同時にSheetsへ送信履歴を保存する</p><p>5. 重要なものだけSlackやメールで通知する</p><p>6. 人間が宛先・本文・添付の最終確認をする</p><p>【仕事への応用例】</p><p>1. 問い合わせ対応</p><p>- 入力: Sheetsに問い合わせ内容、氏名、メールアドレスを記録</p><p>- AI/自動化: ChatGPTで返信文案を作成し、MakeでGmail下書きを作成</p><p>- 出力: Gmailの下書き、対応履歴のSheets保存</p><p>- 人間: 送信前に内容確認</p><p>2. 見積もり・提案の初動</p><p>- 入力: 顧客名、案件内容、希望納期をSheetsに入力</p><p>- AI/自動化: ChatGPTで提案メールの下書きを生成</p><p>- 出力: Gmail送信、案件管理表に記録</p><p>- 人間: 金額や条件を確認して送信</p><p>3. 社内申請の通知</p><p>- 入力: 申請種別、申請者、承認者をSheetsに追加</p><p>- AI/自動化: 条件分岐で承認者ごとの通知文を生成</p><p>- 出力: GmailまたはSlack通知、申請ログ保存</p><p>- 人間: 承認判断</p><p>4. 受信メールの整理</p><p>- 入力: Gmailで特定ラベルの受信メール</p><p>- AI/自動化: 件名・差出人・要点を抽出して分類</p><p>- 出力: Sheetsに一覧化、必要ならDriveへ添付保存</p><p>- 人間: 重要メールだけ確認</p><p>【個人利用の応用例】</p><p>1. 購入記録の整理</p><p>- 入力: Gmailの注文確認メール</p><p>- AI/自動化: 商品名、金額、日付を抽出</p><p>- 出力: Google Sheetsの家計簿へ追記</p><p>- 人間: 月末に確認</p><p>2. 旅行や予約の管理</p><p>- 入力: Gmailの予約確認メール</p><p>- AI/自動化: 日時、場所、予約番号を抽出</p><p>- 出力: Sheetsの予定表に保存、必要なら通知</p><p>- 人間: 予定の重複を確認</p><p>3. 学習メモの蓄積</p><p>- 入力: 受信した学習資料やメモメール</p><p>- AI/自動化: 要点を短く要約</p><p>- 出力: SheetsやNotionに記録</p><p>- 人間: 後で読み返す</p><p>使えそうなツールとしては、Make、Google Sheets、Gmail、Google Drive、Slack、ChatGPT、OpenAI API、Pythonが挙げられます。</p>
+
+    <h2>確認できない点・注意点</h2>
+    <p>元記事からは、実際にどの業務で使われたのか、AIがどこまで関与したのか、処理件数や成果の数値は確認できません。個人情報や機密情報を含むメールを自動処理する場合は、保存先、権限設定、共有範囲に注意が必要です。また、自動生成したメールは誤送信や文面の不自然さが起きうるため、送信前の人間確認が必要です。添付ファイルの自動保存も、ファイル名の重複や保存先の整理ルールを決めないと運用が崩れやすいです。</p>
+
+    <h2>参考記事</h2>
+    <p>Connect Google Sheets and Gmail integrations</p>
+    <p class="source">
+      <a href="https://www.make.com/integrations/google-sheets/google-email"
+         target="_blank" rel="noopener noreferrer">
+        https://www.make.com/integrations/google-sheets/google-email
+      </a>
+    </p>
+
+    <p class="note">
+      ※この記事は公開されている参考記事をAIで整理・分析したものです。
+      確認できない情報は推測せず、応用アイデアは考察として記載しています。
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">AI Small Business Daily</div>
+</footer>
+</body>
+</html>

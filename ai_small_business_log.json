@@ -2090,5 +2090,27 @@
       "applicability": 13,
       "reliability": 6
     }
+  },
+  {
+    "date": "2026-12-05",
+    "date_display": "2026.12.05",
+    "company_name": "記事から確認できません",
+    "headline": "Google Sheetsの新規行をきっかけにGmailを自動送信するワークフロー",
+    "title": "Connect Google Sheets and Gmail integrations",
+    "url": "https://www.make.com/integrations/google-sheets/google-email",
+    "article_filename": "2026-12-05.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-05.html",
+    "search_query": "\"AI automation\" Gmail spreadsheet workflow",
+    "selection_reason": "本文確認の価値が高い順に選びました。6は論文で、低コード＋OpenAI API＋AI検証という再現可能な業務フロー設計が読み取れます。7はCreative Agencyの事例で、RPA＋AI＋monday.com/OpenAIなど実務ワークフローの具体性がありそうです。10はGoogle Workspace全体を使う実装ガイドで、Gmail/Drive/Apps Script連携の再現性が高そうです。5はGoogle Sheets中心の複数ワークフロー集で、個人・小規模向けの応用可能性が高いです。1はMakeでGoogle SheetsとGmailをつなぐ具体的な連携ページで、入力→AI処理→出力の形に落とし込みやすそうです。",
+    "adoption_score": 84,
+    "workflow_signature": "Google Sheetsの新規行/更新→AIで内容を判定・文面生成→Gmail送信またはメール内容をシート保存",
+    "evaluation_reason": "本文から、Google SheetsとGmailをMakeで接続し、新規行をトリガーにメール送信する、またはGmailメールをシートに保存するなどの具体的なワークフローが確認できる。入力・AI処理・出力は明確で、一般的なノーコード自動化で再現しやすい。メール送信、記録、添付保存という構造は営業通知、問い合わせ対応、定型連絡、ログ保管などへ横展開しやすく、長期保存価値がある。広告色はあるが、少なくとも実装手順と代表的ユースケースが本文にあり、信頼性も十分と判断した。過去事例の『メール/シート連携の自動化』と近いが、今回の候補はMakeのGoogle Sheets×Gmail連携テンプレートとして、入力と後続アクションが具体に確認できるため別レシピとして扱える。",
+    "score_detail": {
+      "specificity": 21,
+      "reproducibility": 23,
+      "usefulness": 18,
+      "applicability": 12,
+      "reliability": 10
+    }
   }
 ]
