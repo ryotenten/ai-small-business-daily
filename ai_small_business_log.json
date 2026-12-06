@@ -2112,5 +2112,27 @@
       "applicability": 12,
       "reliability": 10
     }
+  },
+  {
+    "date": "2026-12-06",
+    "date_display": "2026.12.06",
+    "company_name": "SmallBay Digital (SBD)",
+    "headline": "SBDが実践する「書類読取・分類・下書き」をOpenAI APIで差し込む業務フロー",
+    "title": "OpenAI API Consultant: GPT Steps in Real Workflows | SBD",
+    "url": "https://smallbaydigital.com/integrations/tools/openai/",
+    "article_filename": "2026-12-06.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-06.html",
+    "search_query": "\"OpenAI API\" workflow automation case study",
+    "selection_reason": "本文確認の価値が高い順に、具体的な業務ワークフローが読み取れそうなものを優先しました。2は『抽出・分類・下書き・人手承認』が明示され再現性が高そう。5は非エンジニア視点のバックオフィス実務で、Excel等と組み合わせた実践例が期待できる。9は社内SaaS API連携の自動化で、Gmail/Sheets/業務システムへの応用がしやすい。4はGitHub ActionsやAPI監視など開発者向けの実務フローが想像しやすい。1はAPIコスト削減という実運用の論点があり、ワークフロー改善の具体策が見つかる可能性が高い。",
+    "adoption_score": 85,
+    "workflow_signature": "非構造化の業務入力（文書・メール）→AIで抽出・分類・下書き生成、必要時は人手承認→業務ツール登録・返信・通知",
+    "evaluation_reason": "本文から、実際にどの入力に対して何をAIにやらせ、どう出力・承認・連携するかがかなり具体的に確認できます。抽出、分類、返信下書き、要約、matching、confidence score、human approval、Batch API、評価セット、ログ、保存制御など、実装上の要点も明確です。\n\n再現性も高く、n8n / Airtable / Supabase / Gmail / Retool など一般的なツールとOpenAI APIでそのまま近い構成を組めます。特定業種専用ではなく、請求書処理、問い合わせ分類、営業支援、社内検索、文書要約などへ横展開しやすいです。\n\n実用性は高く、定型業務の工数削減、ミス削減、承認フロー付きの安全な自動化に直結します。過去事例とも、入力・AI処理・出力の組み合わせが完全一致するものは見当たりません。\n\n信頼性は広告色もありますが、実装方針や運用設計が具体的で、単なる紹介記事よりは十分に実務参考になります。",
+    "score_detail": {
+      "specificity": 22,
+      "reproducibility": 21,
+      "usefulness": 21,
+      "applicability": 13,
+      "reliability": 8
+    }
   }
 ]
