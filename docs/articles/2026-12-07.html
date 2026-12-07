@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power AutomateとAzure OpenAIをつなぐ業務フローで失敗しないためのAI活用設計 | AI Small Business Daily</title>
+<meta name="description" content="Power AutomateからAzure OpenAI APIを呼び出し、生成AIの出力を既存の業務システムに流し込む構成では、「AIが動くこと」と「安定して運用できること」は別問題です。この記事は、その間で起きやすい設計上の失敗を避けるための実践ポイントを整理しています。特に、AIの出力をそのま">
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --text: #202124;
+  --sub: #666a70;
+  --line: #dedfd9;
+  --accent: #1f5d50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+a { color: var(--accent); }
+.wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.site-header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+main { padding: 34px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 46px);
+  margin-bottom: 24px;
+}
+.date {
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 20px;
+}
+h2 {
+  font-size: 20px;
+  margin: 38px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+p { margin: 0 0 16px; }
+.meta {
+  padding: 16px 18px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.source {
+  word-break: break-all;
+}
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.article-list li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.article-list li:first-child { border-top: 0; }
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-list a:hover { text-decoration: underline; }
+footer {
+  padding: 30px 0 50px;
+  color: var(--sub);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;">AI SMALL BUSINESS DAILY</a></p>
+    <p class="tagline">仕事や暮らしで真似できる、実践的なAIワークフロー集。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="date">2026.12.07</div>
+    <h1>Power AutomateとAzure OpenAIをつなぐ業務フローで失敗しないためのAI活用設計</h1>
+
+    <div class="meta">
+      <strong>事業者：</strong>記事から確認できません<br>
+      <strong>業種：</strong>業務自動化・生成AI連携（Power Automate / Azure OpenAI）<br>
+      <strong>規模：</strong>大企業でAI・デジタル化推進に携わる立場からの整理とありますが、個別企業名や正確な規模は記事から確認できません
+    </div>
+
+    <h2>今回の事例</h2>
+    <p>Power AutomateからAzure OpenAI APIを呼び出し、生成AIの出力を既存の業務システムに流し込む構成では、「AIが動くこと」と「安定して運用できること」は別問題です。この記事は、その間で起きやすい設計上の失敗を避けるための実践ポイントを整理しています。特に、AIの出力をそのまま後続処理に渡さず、検証・ログ・コスト管理・人の確認を組み込む考え方が中心です。</p>
+
+    <h2>どんな課題があったのか</h2>
+    <p>記事から確認できる課題は、生成AIの出力を業務フローに組み込むときに、想定外の形式や誤分類、API障害、コスト増、プロンプトインジェクションなどで自動処理が不安定になることです。従来の自動化と違い、生成AIは出力の揺れがあるため、単純に接続するだけでは誤動作や運用トラブルが起きやすい、という前提が示されています。</p>
+
+    <h2>AIをどう活用したのか</h2>
+    <p>入力</p><p>↓</p><p>問い合わせメール、要約対象テキスト、分類対象の業務データなどの自由テキストをPower AutomateからAzure OpenAI APIへ渡す</p><p>↓</p><p>AIによる処理</p><p>↓</p><p>生成AIが分類、要約、抽出、判断補助、JSON形式での構造化出力を行う。記事では、自由文ではなくJSONで厳密に返すよう求める設計が推奨されています</p><p>↓</p><p>次のシステム・処理</p><p>↓</p><p>Power Automate側でスキーマ一致をバリデーションし、失敗時は処理停止や担当者通知に分岐する。さらに、失敗種類に応じたリトライやログ保存を行う</p><p>↓</p><p>出力</p><p>↓</p><p>既存の業務システム、通知先、保存先データベースなどへ反映する想定</p><p>↓</p><p>人間による確認・最終作業</p><p>↓</p><p>確信度が低い場合、通常と異なる入力が検出された場合、またはバリデーション失敗時に人が確認する。記事では、最終的な人手確認を挟むセーフティネットが重要だとしています</p>
+
+    <h2>どんな効果があったのか</h2>
+    <p>記事内で売上などの定量成果は確認できません。得られた効果として明示されているのは、誤動作の初期停止、処理遅延の抑制、原因切り分けのしやすさ、コストの把握しやすさ、運用後の精度劣化の早期発見です。</p>
+
+    <h2>なぜこのAI活用が有効だったのか</h2>
+    <p>このワークフローが有効なのは、生成AIを「単独で判断させる」のではなく、業務フローの一部として扱い、検証・例外処理・ログ・人の確認を周辺に配置しているからです。特に、出力形式をJSONに固定することで後続処理の不安定さを減らし、低信頼時には自動処理を止めることで誤動作の影響範囲を小さくできます。これは記事の事実に基づく要点であり、運用設計としての分析でもあります。</p>
+
+    <h2>この事例から学べること</h2>
+    <p>再利用しやすい学びは、AIを入れる前に「出力形式」「失敗時の分岐」「ログ」「コスト監視」「精度の定期点検」を決めておくことです。AIは万能な自動判断装置ではなく、構造化された入力と、人が介入する前提の安全設計があると業務に乗せやすくなります。自由文のまま受け渡すのではなく、AIには抽出や分類を任せ、最終的な業務判断は別工程に分けるのが実用的です。</p>
+
+    <h2>自分で作るなら？・どう応用できる？</h2>
+    <p>自分で作るなら、次のような構成が現実的です。</p><p>1. Gmailやフォーム、CSV、Slackの投稿などから対象データを取得する</p><p>2. Power Automate、Zapier、Make、またはPythonでAzure OpenAI APIやChatGPT APIへ渡す</p><p>3. AIに「分類結果」「要約」「優先度」「次のアクション」をJSONで返させる</p><p>4. 返却JSONをスキーマチェックし、崩れていれば停止して通知する</p><p>5. 合格したデータだけExcel、Google Sheets、Notion、SharePoint、DBに保存する</p><p>6. Slack、メール、Pushoverで担当者に通知する</p><p>7. 週次または月次でログを集計し、誤分類や例外を人が確認する</p><p>仕事への応用例:</p><p>- 問い合わせ振り分け: 受信メール本文をAIに渡し、カテゴリと緊急度をJSONで返させ、担当部署ごとの一覧表に自動振り分けする</p><p>- 稟議・申請の一次チェック: 申請書の記載内容をAIに確認させ、不足項目や矛盾点を抽出して申請者へ返す</p><p>- 議事録整理: 会議メモをAIに要約させ、決定事項・宿題・担当者を分けてNotionやSharePointへ保存する</p><p>- 取引先文面の下書き: 依頼文や返信候補をAIで作り、送信前に人が確認してメールに反映する</p><p>プライベート応用例:</p><p>- 家計メモ整理: レシート写真やメモをAIで項目分解し、家計簿用のCSVに整形する</p><p>- 旅行準備: 行き先、日程、条件を入力し、持ち物リストと日別予定をAIに作らせて表計算ソフトに保存する</p><p>- 学習ノート整理: 読書メモをAIに要約・論点抽出させ、Notionに整理して復習しやすくする</p>
+
+    <h2>確認できない点・注意点</h2>
+    <p>記事からは、実際の導入企業名、業務内容、使用したフローの全体像、性能数値、費用、精度改善の実測値は確認できません。したがって、ここで紹介できるのは設計上の考え方であり、実運用では必ず自社データで検証が必要です。また、外部から届く自由テキストを扱う場合はプロンプトインジェクションや個人情報の混入に注意が必要で、低信頼時は自動化を止めて人が確認する前提が必要です。</p>
+
+    <h2>参考記事</h2>
+    <p>Power AutomateからAzure OpenAI APIを繋ぐ設計で失敗 ...</p>
+    <p class="source">
+      <a href="https://qiita.com/Sidejob/items/a0b51b367f269c68838d"
+         target="_blank" rel="noopener noreferrer">
+        https://qiita.com/Sidejob/items/a0b51b367f269c68838d
+      </a>
+    </p>
+
+    <p class="note">
+      ※この記事は公開されている参考記事をAIで整理・分析したものです。
+      確認できない情報は推測せず、応用アイデアは考察として記載しています。
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">AI Small Business Daily</div>
+</footer>
+</body>
+</html>

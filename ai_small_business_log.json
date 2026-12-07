@@ -2134,5 +2134,27 @@
       "applicability": 13,
       "reliability": 8
     }
+  },
+  {
+    "date": "2026-12-07",
+    "date_display": "2026.12.07",
+    "company_name": "記事から確認できません",
+    "headline": "Power AutomateとAzure OpenAIをつなぐ業務フローで失敗しないためのAI活用設計",
+    "title": "Power AutomateからAzure OpenAI APIを繋ぐ設計で失敗 ...",
+    "url": "https://qiita.com/Sidejob/items/a0b51b367f269c68838d",
+    "article_filename": "2026-12-07.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-07.html",
+    "search_query": "site:qiita.com AI OpenAI 自動化 業務",
+    "selection_reason": "優先したのは、本文を読むと『入力→AI処理→出力→人間の最終作業』が具体的に追えそうで、しかもSheets/Gmail/Power Automateなど再現しやすい構成の候補です。0はGoogle Sheets中心の実務ワークフローで最も再現性が高そう、1はSheets×Gmailの定型業務に直結、3はPower Automate×Azure OpenAIで業務システム連携の具体例が見込めるため上位、7は業務ヒアリングの自動化という応用可能性が高いテーマ、4は一般論寄りですがAPIを使った業務自動化の具体手順が本文で補われる可能性があるため候補に入れました。",
+    "adoption_score": 86,
+    "workflow_signature": "業務テキスト/外部入力→AIで分類・要約・JSON整形・バリデーション→業務フローへ連携し通知/記録/人手承認",
+    "evaluation_reason": "Power AutomateとAzure OpenAI APIをつないで業務フローに組み込む際の実践ポイントが、入力・AI処理・出力の観点でかなり具体的に書かれています。特に、JSON形式の厳密化、結果バリデーション、失敗種類ごとのリトライ、ログ、コスト管理、プロンプトインジェクション対策、継続検証といった設計論点が、実運用でそのまま使える形で整理されている点が強いです。単なる概念紹介ではなく、安定運用のためのチェックリストとして再利用しやすいので、長期保存価値は高いと判断します。過去事例とも、入力・AI処理・出力の中心構造は大枠では近いものの、ここでは『外部業務システムにAI出力を流し込む際の安定設計』に焦点があり、十分に別ワークフローとして扱えます。",
+    "score_detail": {
+      "specificity": 22,
+      "reproducibility": 22,
+      "usefulness": 21,
+      "applicability": 11,
+      "reliability": 10
+    }
   }
 ]
