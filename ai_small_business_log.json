@@ -2156,5 +2156,27 @@
       "applicability": 11,
       "reliability": 10
     }
+  },
+  {
+    "date": "2026-12-08",
+    "date_display": "2026.12.08",
+    "company_name": "記事から確認できません",
+    "headline": "ChatGPTとRPAをつなぐと何が自動化できるのか：APIの有無をまたぐ実務ワークフロー",
+    "title": "ChatGPTとRPAの関係性 #AI",
+    "url": "https://qiita.com/jw-automation/items/1cbe2f39a549e1a5ba3f",
+    "article_filename": "2026-12-08.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-08.html",
+    "search_query": "site:qiita.com AI OpenAI 自動化 業務",
+    "selection_reason": "検索結果だけでも、仕事や日常で再現しやすい『入力→AI処理→出力→人の最終作業』の流れが想像しやすい候補を優先しました。0はChatGPT/Zapier/Make/n8n系の実運用を学ぶ入口として有望。3は反復的なWeb業務の自動化相談で、具体的なワークフロー事例に辿り着ける可能性が高いです。15はChatGPT APIを使った業務プロセス自動化という直球テーマで、実装寄りの具体例が期待できます。16はChatGPTとRPAの役割分担が焦点なので、API連携や人手を残す設計の再現性が高そうです。18はブラウザ操作自動化まで含むため、Gmail/フォーム/業務Web操作など応用範囲が広く、本文確認の価値があります。",
+    "adoption_score": 84,
+    "workflow_signature": "業務システムの情報やメール→AIで要約・分類・判断補助→RPAで画面操作やデータ反映",
+    "evaluation_reason": "本文から、ChatGPT単体ではなくRPAと組み合わせて自動化範囲を広げるという具体的なワークフローが確認できます。入力はAPIのない社内システムや各種業務データ、処理はChatGPTによる非定形処理・分類・要約・判断補助、出力はRPAによるシステム操作、データ反映、情報抽出です。さらに連携方式が3パターンに整理されており、既存RPAへの部分導入、ChatGPT主導でRPAを使う形、RPAでコンテキスト供給する形まで説明されています。一般的なツール構成で再現しやすく、問い合わせ対応、社内検索、業務入力、ETL補助などへ横展開しやすい点が高評価です。定量効果はないものの、実務上の制約（APIがない、GUIしかない）に即した現実的な設計で信頼性も十分あります。",
+    "score_detail": {
+      "specificity": 22,
+      "reproducibility": 22,
+      "usefulness": 20,
+      "applicability": 13,
+      "reliability": 7
+    }
   }
 ]
