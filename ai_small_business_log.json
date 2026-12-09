@@ -2178,5 +2178,27 @@
       "applicability": 13,
       "reliability": 7
     }
+  },
+  {
+    "date": "2026-12-09",
+    "date_display": "2026.12.09",
+    "company_name": "記事から確認できません",
+    "headline": "AIワークフローで小規模事業の事務作業を自動化し、週11.5時間を取り戻す方法",
+    "title": "Core Benefits of AI Workflow Automation for US Small ...",
+    "url": "https://cloudmotiv.ai/blog/benefits-of-ai-driven-workflow-automation-small-businesses-us",
+    "article_filename": "2026-12-09.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-09.html",
+    "search_query": "\"AI workflow\" small business operations",
+    "selection_reason": "本文を読む価値が高そうな順で選びました。2はYouTube動画制作の具体的な自動化で、入力→AI処理→出力の流れが明確そうです。1は個人のコンテンツ制作ワークフローをAIでどう組んだかが具体化されている可能性が高く、再現性も期待できます。0はAIエージェントやバックエンドAPIの実装基盤で、実務ワークフローの構成要素を詳しく確認できそうです。6は小規模事業向けの実践的なワークフロー集で、再現しやすい具体例が見つかりそうです。8は小規模ビジネスのROIや導入価値を扱っており、事例そのものよりも実務フローの整理に役立つ具体例が含まれる可能性があります。",
+    "adoption_score": 79,
+    "workflow_signature": "業務メール・問い合わせ・請求書など→AIで分類・要約・ROI候補の特定→自動返信/台帳登録/担当者通知",
+    "evaluation_reason": "小規模事業向けのAIワークフロー自動化を、時間削減・コスト削減・エラー低減・24/7対応という実務価値に落とし込んでおり、入力・AI処理・出力の骨格が本文から十分に確認できます。特に「メール/問い合わせ/請求書などの業務入力→AIで分類・要約・抽出→返信下書き・記録・通知」といった構造は、営業、CS、経理、バックオフィス、個人業務へ広く転用可能です。記事自体はマーケティング色が強く、数値の出所や一部表現はやや宣伝寄りですが、実装イメージは具体的で、一般的な自動化ツールで再現しやすい点を評価します。過去事例とは『業務入力をAIで整理し、台帳や通知へつなぐ』大枠は近いものの、今回は小規模ビジネスのROI訴求と運用選定の説明が中心で、入力データ・後続アクションもやや異なるため、重複としては扱わず採用可能です。",
+    "score_detail": {
+      "specificity": 21,
+      "reproducibility": 20,
+      "usefulness": 20,
+      "applicability": 11,
+      "reliability": 7
+    }
   }
 ]
