@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excelレポート作成をAIで自動化し、集計・ピボット・配布まで回す方法 | AI Small Business Daily</title>
+<meta name="description" content="手作業のExcelレポート作成では、データの整形、数式の適用、ピボットやグラフの更新、PDF化や配布までを毎回人が対応する必要があります。この記事の事例では、AIがこれらの定型作業をまとめて引き受け、週次レポートの作成から配布までを自動化しています。元記事では、既存のExcelや関連ツールに接続し、">
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --text: #202124;
+  --sub: #666a70;
+  --line: #dedfd9;
+  --accent: #1f5d50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+a { color: var(--accent); }
+.wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.site-header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+main { padding: 34px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 46px);
+  margin-bottom: 24px;
+}
+.date {
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 20px;
+}
+h2 {
+  font-size: 20px;
+  margin: 38px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+p { margin: 0 0 16px; }
+.meta {
+  padding: 16px 18px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.source {
+  word-break: break-all;
+}
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.article-list li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.article-list li:first-child { border-top: 0; }
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-list a:hover { text-decoration: underline; }
+footer {
+  padding: 30px 0 50px;
+  color: var(--sub);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;">AI SMALL BUSINESS DAILY</a></p>
+    <p class="tagline">仕事や暮らしで真似できる、実践的なAIワークフロー集。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="date">2026.12.10</div>
+    <h1>Excelレポート作成をAIで自動化し、集計・ピボット・配布まで回す方法</h1>
+
+    <div class="meta">
+      <strong>事業者：</strong>記事から確認できません<br>
+      <strong>業種：</strong>Excel報告書の自動生成・更新・配布<br>
+      <strong>規模：</strong>記事から確認できません
+    </div>
+
+    <h2>今回の事例</h2>
+    <p>手作業のExcelレポート作成では、データの整形、数式の適用、ピボットやグラフの更新、PDF化や配布までを毎回人が対応する必要があります。この記事の事例では、AIがこれらの定型作業をまとめて引き受け、週次レポートの作成から配布までを自動化しています。元記事では、既存のExcelや関連ツールに接続し、ルールやプロンプトを定義して定期実行する流れが示されています。</p>
+
+    <h2>どんな課題があったのか</h2>
+    <p>記事から確認できる範囲では、課題は「壊れやすい手作業のExcel報告」と「複数シートや汚れたデータを毎回整える負担」です。週次レポート、KPIレポート、ピボット更新、図表更新、PDF配布のような作業が、手作業やマクロ依存だと不安定になりやすかったことが読み取れます。</p>
+
+    <h2>AIをどう活用したのか</h2>
+    <p>入力</p><p>- 既存のスプレッドシート、テンプレート、業務ルール、必要に応じてCSVやメール由来のデータ</p><p>↓</p><p>AIによる処理</p><p>- データのクリーニング</p><p>- 数式の適用</p><p>- ピボットテーブルの更新</p><p>- グラフ・ダッシュボードの作成</p><p>- 形式の異なるデータを構造化された表へ整形</p><p>- 既存のExcelファイルやテンプレート、業務ロジックを理解してレポート内容を反映</p><p>↓</p><p>次のシステム・処理</p><p>- XLSXまたはPDFとして出力</p><p>- スケジュールに従って保存またはメール送信</p><p>- 元データとAI生成結果を並べて比較できるようにする</p><p>↓</p><p>出力</p><p>- 更新済みのExcelレポート</p><p>- PDFレポート</p><p>- 関係者向けの自動配布物</p><p>↓</p><p>人間による確認・最終作業</p><p>- 生成結果と元データを見比べて差分確認</p><p>- 必要に応じて修正ルールやテンプレートを調整</p><p>- 配布先や閾値、レポート項目を最終確認</p><p>補足</p><p>- 元記事では、AIが「複雑な複数シートのブック」「数式」「チャート更新」を扱えること、また「監査可能性（observable / observability）」があることが示されています。</p>
+
+    <h2>どんな効果があったのか</h2>
+    <p>元記事で確認できる効果は、週次Excelレポートのエンドツーエンド自動化、配布までの所要時間の短縮、手作業削減、複雑なブックの安定運用です。レビューでは、レポート作成が数分で完了したこと、アナリストの出力量が増えたこと、マクロなしでも数式やチャート更新が安定したことが述べられています。ただし、売上やコスト削減額の具体的な数値は確認できません。</p>
+
+    <h2>なぜこのAI活用が有効だったのか</h2>
+    <p>分析すると、うまくいった理由は「人が毎回やる定型手順」をAIがまとめて担える形にしている点です。特に、データ整形→数式→ピボット→可視化→配布という一連の流れを1つのワークフローにしているため、途中で手戻りしやすいExcel作業を減らせます。また、元データとAI結果を並べて確認できる設計が、誤りの早期発見に役立っていると考えられます。これは記事の事実というより、公開内容から読み取れる運用上の強みです。</p>
+
+    <h2>この事例から学べること</h2>
+    <p>再利用できるポイントは、Excel作業を「1回ごとの手作業」ではなく「入力・処理・出力の固定フロー」に分解することです。汚れたデータをそのままAIに渡すのではなく、整形・検証・出力の順に役割を分けると、安定しやすくなります。さらに、生成物を自動配布する前に差分確認の段階を入れると、実務で使いやすくなります。</p>
+
+    <h2>自分で作るなら？・どう応用できる？</h2>
+    <p>自分で作るなら、次のような流れが考えられます。</p><p>1. データを取得する</p><p>- 例: CSV、Excel、Google Sheets、メール添付、社内DBの出力</p><p>2. AIに渡す</p><p>- 例: ChatGPT、OpenAI API、Pythonスクリプト</p><p>- 「空欄補完」「重複削除」「日付・数値形式の統一」「異常値の候補検出」を依頼する</p><p>3. AIで処理する</p><p>- 例: データを整形し、集計軸ごとに分類し、必要なKPI列を作る</p><p>- ピボット用の列名や集計ルールをテンプレート化する</p><p>4. Excel/Google Sheets/DBへ保存する</p><p>- 例: 整形済みデータをExcelに書き戻す、またはBigQueryやSQLiteに保存する</p><p>5. 図表・レポートを出力する</p><p>- 例: Excelのテンプレートにグラフを自動更新し、PDFも書き出す</p><p>6. 通知する</p><p>- 例: Gmail、Slack、Pushover、Microsoft Teamsで「完了」「要確認」を通知する</p><p>7. 人間が確認する</p><p>- 例: 差分、異常値、前週比の大きな変化だけを見て最終承認する</p><p>仕事への応用例</p><p>- 営業レポート: 商談データをCSVで取り込み、AIで重複や表記ゆれを整え、週次の受注率・進捗グラフをExcelに自動反映し、Slackで営業責任者に送る。</p><p>- 人事レポート: 勤怠CSVと人員一覧を読み込み、AIで部署別・職種別に集計し、Headcountや離職率の表をExcelで更新してPDF化する。</p><p>- 在庫・生産レポート: 日次の現場ログを取り込み、AIで欠損値や異常値を検出し、ピボットで生産量・停止理由をまとめてメール配信する。</p><p>- 経営会議資料: 月次KPIの元データを集め、AIで前月差・前年差の注記を作り、PowerPointやExcelの下書きを自動生成する。</p><p>個人利用の応用例</p><p>- 家計簿: カード明細CSVを取り込み、AIで食費・固定費・娯楽費に分類し、月次グラフをGoogle Sheetsで更新する。</p><p>- 学習記録: 勉強時間や問題演習のログを集め、AIで科目別の傾向をまとめ、週次サマリーをNotionやExcelに保存する。</p><p>- 資産管理: 手入力の取引メモを整理し、AIにカテゴリ分けをさせて、月末に一覧表と推移グラフを作る。</p>
+
+    <h2>確認できない点・注意点</h2>
+    <p>元記事からは、実際の導入手順、対象業界、会社規模、利用している具体的なExcel関数や連携先の詳細は確認できません。AIが出した数式や集計結果は、会計・人事・KPIのように誤りが影響しやすい領域では必ず人間が確認する必要があります。個人情報や機密データを扱う場合は、アクセス権限、ログ、保存先、送信先の管理が重要です。また、元記事では比較表示や監査可能性がうたわれていますが、どの程度まで自動で正しいかはケースごとに検証が必要です。</p>
+
+    <h2>参考記事</h2>
+    <p>Automate Excel Reports with AI</p>
+    <p class="source">
+      <a href="https://www.energent.ai/use-cases/en/automate-excel-reports-with-ai"
+         target="_blank" rel="noopener noreferrer">
+        https://www.energent.ai/use-cases/en/automate-excel-reports-with-ai
+      </a>
+    </p>
+
+    <p class="note">
+      ※この記事は公開されている参考記事をAIで整理・分析したものです。
+      確認できない情報は推測せず、応用アイデアは考察として記載しています。
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">AI Small Business Daily</div>
+</footer>
+</body>
+</html>

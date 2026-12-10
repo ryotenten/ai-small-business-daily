@@ -2200,5 +2200,27 @@
       "applicability": 11,
       "reliability": 7
     }
+  },
+  {
+    "date": "2026-12-10",
+    "date_display": "2026.12.10",
+    "company_name": "記事から確認できません",
+    "headline": "Excelレポート作成をAIで自動化し、集計・ピボット・配布まで回す方法",
+    "title": "Automate Excel Reports with AI",
+    "url": "https://www.energent.ai/use-cases/en/automate-excel-reports-with-ai",
+    "article_filename": "2026-12-10.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-10.html",
+    "search_query": "\"AI workflow\" Excel automation",
+    "selection_reason": "1は『週次Excelレポートを端から端まで自動化』とあり、入力→AI処理→出力→人手確認の実務フローが本文で具体化されそうです。11は『メール→Inbox処理→業務フロー全体』の個人実践記で、再現しやすい小規模ワークフローの可能性が高いです。3はMake.comで組んだ初学者の自動化事例で、具体的な連携手順や実装パターンが得られそうです。4はExcelベースのパートナー業務の自動化で、表計算・業務ルール・例外処理の組み合わせが見込めます。5はExcel/見積/在庫の入力設計と承認・例外を扱う設計記事なので、単なる紹介ではなく再現可能な業務ワークフローの考え方が拾えそうです。",
+    "adoption_score": 80,
+    "workflow_signature": "Excel/CSVデータ→AIで清掃・数式適用・ピボット/チャート生成→XLSX/PDF出力とメール配信",
+    "evaluation_reason": "本文から、入力（スプレッドシート/CSV）、AIの処理（データ清掃、数式適用、ピボット・チャート作成、XLSX/PDF出力）、出力（メール送付・保存・定期実行）が具体的に確認でき、実運用のワークフローとして十分再現可能です。Excel報告業務は中小企業でも広く発生し、手作業削減・ミス削減・定期配布の自動化に直結するため実用性が高いです。さらに、構造としては『表データ→整形/集計/可視化→定期出力』なので、営業レポート、KPIダッシュボード、監査用集計、家計・学習記録の定期レポートなどへ横展開しやすいです。一方で、本文はマーケティング文言やベンチマーク主張も多く、実装手順の粒度は中程度で、信頼性は高すぎないため控えめに評価しました。過去事例とは入力・処理・出力の組み合わせが実質一致するものがなく、重複採用には当たりません。",
+    "score_detail": {
+      "specificity": 22,
+      "reproducibility": 21,
+      "usefulness": 22,
+      "applicability": 10,
+      "reliability": 5
+    }
   }
 ]
