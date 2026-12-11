@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研究・執筆・図解・翻訳を分業するAIワークフローで、コンテンツ制作の反復作業を自動化 | AI Small Business Daily</title>
+<meta name="description" content="記事では、コンテンツ制作の中でも特に面倒だった調査、下書き、図解、タイトル作成、翻訳といった反復作業をAIに分担させ、本人はテーマ選定、方向性、個人の経験の追加、最終確認に集中する流れが紹介されています。重要なのは、1つのモデルに丸投げするのではなく、研究・執筆・視覚制作・包装・翻訳を別工程に分け、">
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --text: #202124;
+  --sub: #666a70;
+  --line: #dedfd9;
+  --accent: #1f5d50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+a { color: var(--accent); }
+.wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.site-header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+main { padding: 34px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 46px);
+  margin-bottom: 24px;
+}
+.date {
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 20px;
+}
+h2 {
+  font-size: 20px;
+  margin: 38px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+p { margin: 0 0 16px; }
+.meta {
+  padding: 16px 18px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.source {
+  word-break: break-all;
+}
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.article-list li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.article-list li:first-child { border-top: 0; }
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-list a:hover { text-decoration: underline; }
+footer {
+  padding: 30px 0 50px;
+  color: var(--sub);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;">AI SMALL BUSINESS DAILY</a></p>
+    <p class="tagline">仕事や暮らしで真似できる、実践的なAIワークフロー集。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="date">2026.12.11</div>
+    <h1>研究・執筆・図解・翻訳を分業するAIワークフローで、コンテンツ制作の反復作業を自動化</h1>
+
+    <div class="meta">
+      <strong>事業者：</strong>Louis Bouchard<br>
+      <strong>業種：</strong>コンテンツ制作（YouTube動画・記事制作）<br>
+      <strong>規模：</strong>記事から確認できません
+    </div>
+
+    <h2>今回の事例</h2>
+    <p>記事では、コンテンツ制作の中でも特に面倒だった調査、下書き、図解、タイトル作成、翻訳といった反復作業をAIに分担させ、本人はテーマ選定、方向性、個人の経験の追加、最終確認に集中する流れが紹介されています。重要なのは、1つのモデルに丸投げするのではなく、研究・執筆・視覚制作・包装・翻訳を別工程に分け、各工程で人間が確認できる形にしている点です。結果として、以前は2～3日かかっていた作業が、本人の直接作業で約5時間に短縮されたとしています。</p>
+
+    <h2>どんな課題があったのか</h2>
+    <p>AI導入前は、テーマを決めたあとに資料を探し、メモを取り、複数のタブを開いて調べ、文章を書き、編集し、図解を作り、タイトルを考え、公開用の整形まで行う必要がありました。記事によると、この一連の作業は2～3日かかることがあり、特に金曜夜にタイトルを考えるような負担が大きかったとされています。</p>
+
+    <h2>AIをどう活用したのか</h2>
+    <p>入力</p><p>- ざっくりした outline.md</p><p>- 信頼できる golden sources</p><p>- 既存の研究メモや、自分がすでに持っている知識</p><p>↓</p><p>AIによる処理</p><p>- 研究エージェント Nova が、アウトラインと既知の信頼ソースを比較して不足点を洗い出す</p><p>- 不足点に対して検索クエリを生成し、3回の固定ラウンドで並列検索を実行する</p><p>- 見つかったソースを信頼性・権威性・関連性・品質で評価する</p><p>- 強いソースだけを詳細スクレイピングし、弱いものは要約のまま扱う</p><p>- research.md に引用つきで研究結果を集約する</p><p>- 執筆ワークフロー Brown が、approved な research.md と article guideline をもとに本文を生成する</p><p>- 別コンテキストのレビューアが、ガイドライン違反や不十分な点を検出する</p><p>- エディタが指摘を反映し、固定回数のレビュー・修正ループを回す</p><p>- 図解が必要な箇所では、Mermaid 図を並列生成し、さらにブランド指針に合わせてスタイル変換する</p><p>- タイトル候補を expand-and-narrow ループで複数案生成し、別のバリデータが評価する</p><p>- フランス語版の翻訳スキルが、英語記事を別言語向けに翻訳し、リンク・コード・レイアウトを保つ</p><p>↓</p><p>次のシステム・処理</p><p>- Markdown ファイルで各工程を接続する</p><p>- SQLite の checkpointer で途中状態を保持し、失敗時に再開できるようにする</p><p>- 必要に応じて人間が article_guideline.md や research.md を直接修正する</p><p>↓</p><p>出力</p><p>- citation 付きの research.md</p><p>- article guideline</p><p>- 下書き本文</p><p>- 図解・サムネイル向けのビジュアル</p><p>- タイトル候補、SEOタグ、ニュースレター用タイトルなどのパッケージ案</p><p>- 翻訳済み原稿</p><p>↓</p><p>人間による確認・最終作業</p><p>- テーマ選定</p><p>- 研究の方向付け</p><p>- アウトラインの整形</p><p>- 個人的な経験や文脈の追加</p><p>- 最終編集と公開判断</p><p>- モデルが安全側に寄せすぎた見出しやフックの調整</p>
+
+    <h2>どんな効果があったのか</h2>
+    <p>記事では、通常2～3日かかっていた制作が、本人の直接作業で約5時間になったと述べています。金額ベースの成果や売上増は確認できませんが、時間削減と制作負荷の低下が大きな効果として示されています。</p>
+
+    <h2>なぜこのAI活用が有効だったのか</h2>
+    <p>分析として見ると、うまくいった理由は、作業を『探索が必要な工程』と『再現性が重要な工程』に分けたことにあります。研究は探索型エージェント、執筆は決められた構造を守るワークフロー、という役割分担にしたことで、AIが自由に迷走しやすい部分と、決まった型で処理したい部分を切り分けられています。また、各工程をMarkdownファイルで見える化し、失敗しても全体をやり直さずに済む設計にした点も有効だったと考えられます。</p>
+
+    <h2>この事例から学べること</h2>
+    <p>- AIに丸投げするより、入力・評価・出力を分けたほうが再現性が高い</p><p>- 研究と執筆は同じ『文章を作る』でも性質が違うため、同じAI設定で処理しない</p><p>- 途中成果をMarkdownや表などで残すと、人間が修正しやすい</p><p>- レビューは生成と別コンテキストで行うほうが、見落としが減りやすい</p><p>- 失敗時に全体停止するルールは、後工程の手戻りを防ぐ</p><p>- タイトルや包装は1案勝負にせず、複数案を比較するほうが安定しやすい</p><p>- 翻訳も後付けではなく、独立した工程として扱うと品質を保ちやすい</p>
+
+    <h2>自分で作るなら？・どう応用できる？</h2>
+    <p>1. 記事・レポート制作の下調べ</p><p>- データ: 既存メモ、URL一覧、過去資料、社内FAQ</p><p>- AIに渡す: 何が不足しているかの抽出、追加調査クエリの生成、要点の要約</p><p>- 出力: research.md や Google Docs の調査メモ</p><p>- 人間: 事実確認と採用範囲の決定</p><p>- 実装例: ChatGPT/OpenAI API + Python + Google Sheets + Notion</p><p>2. 営業資料・提案書の作成</p><p>- データ: 顧客メモ、ヒアリング記録、過去提案書、製品資料</p><p>- AIに渡す: 顧客ごとの論点整理、構成案、説明文のドラフト作成</p><p>- 出力: PowerPointのたたき台、提案書の章立て、FAQ一覧</p><p>- 人間: 数字、条件、約束事項の確認</p><p>- 実装例: OpenAI API + Excel/Google Sheets + PowerPoint + Slack通知</p><p>3. 社内ナレッジの整備</p><p>- データ: マニュアル、議事録、チャットログ、手順書</p><p>- AIに渡す: 重複統合、要約、タグ付け、未整備箇所の検出</p><p>- 出力: NotionデータベースやConfluence記事</p><p>- 人間: 重要手順の承認、機密情報の除外</p><p>- 実装例: Zapier/Make + OpenAI API + Notion + GitHub Actions</p><p>4. 動画・ブログの公開パッケージ作成</p><p>- データ: 原稿、見出し案、サムネ案、配信先ごとの文字数制限</p><p>- AIに渡す: タイトル候補の複数生成、短文コピーの比較、投稿文の変形</p><p>- 出力: YouTubeタイトル、X投稿文、ニュースレター件名、サムネ文言</p><p>- 人間: 最終採用とブランド整合性の確認</p><p>- 実装例: ChatGPT + Google Sheets + Figmaメモ + Slack</p><p>5. 個人利用: 読書メモや学習ノートの整理</p><p>- データ: 付箋メモ、読書中のメモ、PDFのハイライト</p><p>- AIに渡す: 論点の分類、重要箇所の要約、次に読むべき項目の提案</p><p>- 出力: Notionの学習ノート、ToDoリスト</p><p>- 人間: 自分の理解に合うか確認して追記</p><p>- 実装例: ChatGPT + Notion + Google Drive</p><p>6. 個人利用: 旅行計画の下書き</p><p>- データ: 行き先候補、予算、移動時間、興味のある施設リスト</p><p>- AIに渡す: 日程案の作成、移動順の最適化、候補比較</p><p>- 出力: 旅程表、持ち物リスト、予約候補一覧</p><p>- 人間: 実際の予約と最終判断</p><p>- 実装例: ChatGPT + Google Sheets + Calendar</p>
+
+    <h2>確認できない点・注意点</h2>
+    <p>- 企業規模やチーム人数は記事から確認できません</p><p>- 使用している一部の実装環境は、記事では紹介されていますが、読者がそのまま再現できるレベルまで詳細化されているとは限りません</p><p>- 研究の信頼性は、投入する golden sources の質に強く依存します</p><p>- 文章生成では、事実の取り違えや言い回しの過剰な一般化が起こる可能性があるため、人間の最終確認が必要です</p><p>- 図解やタイトルもAIが候補を出しているだけで、最終採用の判断は人間側に残す必要があります</p><p>- 翻訳は単なる置き換えではなく、用語・表現・レイアウトの確認が必要です</p><p>- 記事からは、実際の運用コスト、失敗率、保守工数、導入難易度の定量値は確認できません</p>
+
+    <h2>参考記事</h2>
+    <p>How I Automated 90% of My Content Workflow With AI ...</p>
+    <p class="source">
+      <a href="https://www.louisbouchard.ai/ai-agent-content-pipeline/"
+         target="_blank" rel="noopener noreferrer">
+        https://www.louisbouchard.ai/ai-agent-content-pipeline/
+      </a>
+    </p>
+
+    <p class="note">
+      ※この記事は公開されている参考記事をAIで整理・分析したものです。
+      確認できない情報は推測せず、応用アイデアは考察として記載しています。
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">AI Small Business Daily</div>
+</footer>
+</body>
+</html>

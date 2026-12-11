@@ -2222,5 +2222,27 @@
       "applicability": 10,
       "reliability": 5
     }
+  },
+  {
+    "date": "2026-12-11",
+    "date_display": "2026.12.11",
+    "company_name": "Louis Bouchard",
+    "headline": "研究・執筆・図解・翻訳を分業するAIワークフローで、コンテンツ制作の反復作業を自動化",
+    "title": "How I Automated 90% of My Content Workflow With AI ...",
+    "url": "https://www.louisbouchard.ai/ai-agent-content-pipeline/",
+    "article_filename": "2026-12-11.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-11.html",
+    "search_query": "\"I automated\" ChatGPT workflow",
+    "selection_reason": "本文確認の価値が高い順に、具体的なワークフローが想像しやすく、個人や小規模でも再現しやすい候補を優先しました。3は研究→執筆→画像化→公開の内容パイプラインで応用範囲が広そう。9はデジタルマーケ業務の具体的な自動化で、入力→AI処理→出力の流れが見えやすい。12はメール、顧客メモ、提案書など実務に直結する定型作業の自動化が期待できる。0と1は検索結果説明がやや一般論だが、AI workflow automationの実務例や学習導入の文脈があり、本文で具体例が出る可能性があるため次点で候補にしました。",
+    "adoption_score": 88,
+    "workflow_signature": "outline・既存知識・信頼ソース→AIで調査・執筆・図解・タイトル/翻訳支援、各段階をMarkdownとチェックポイントで管理→記事/動画/多言語公開",
+    "evaluation_reason": "本文から、入力（rough outline、golden sources、既存知識）、AIの主要処理（探索的研究、構造化された執筆、レビュー/編集ループ、図解生成、タイトル候補生成、翻訳）、出力（完成記事・動画公開用素材・多言語版）が明確に確認できる。特に、研究は探索型エージェント、執筆は決定的なワークフロー、評価は別コンテキスト、失敗時はチェックポイントから再開、ファイルを共通契約にする、という設計が具体的で再現性が高い。コンテンツ制作の時間削減効果も明示され、個人や小規模チームがLangGraph/MCP/ファイル管理で模倣しやすい。用途はコンテンツ制作に寄るが、構造自体は調査→仕様化→生成→検証→公開の一般形として他領域へ横展開しやすい。広告色はあるが、実運用の詳細が豊富で信頼性は十分。",
+    "score_detail": {
+      "specificity": 22,
+      "reproducibility": 22,
+      "usefulness": 21,
+      "applicability": 14,
+      "reliability": 9
+    }
   }
 ]
