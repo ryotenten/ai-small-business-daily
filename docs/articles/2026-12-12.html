@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPTで競合記事監視から下書き作成までつなぐデジタルマーケティング自動化 | AI Small Business Daily</title>
+<meta name="description" content="この事例では、AIを「単発の文章作成」に使うのではなく、競合記事の検知→要約→内容分析→自社の既存コンテンツ確認→下書き作成→Slack通知までをつなぐワークフローにしています。手作業で行っていた競合調査や記事ネタ探索の負担を減らし、次に書くべきテーマを見つける流れを作った点がポイントです。記事本文">
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --text: #202124;
+  --sub: #666a70;
+  --line: #dedfd9;
+  --accent: #1f5d50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+a { color: var(--accent); }
+.wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.site-header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+main { padding: 34px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 46px);
+  margin-bottom: 24px;
+}
+.date {
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 20px;
+}
+h2 {
+  font-size: 20px;
+  margin: 38px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+p { margin: 0 0 16px; }
+.meta {
+  padding: 16px 18px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.source {
+  word-break: break-all;
+}
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.article-list li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.article-list li:first-child { border-top: 0; }
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-list a:hover { text-decoration: underline; }
+footer {
+  padding: 30px 0 50px;
+  color: var(--sub);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;">AI SMALL BUSINESS DAILY</a></p>
+    <p class="tagline">仕事や暮らしで真似できる、実践的なAIワークフロー集。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="date">2026.12.12</div>
+    <h1>ChatGPTで競合記事監視から下書き作成までつなぐデジタルマーケティング自動化</h1>
+
+    <div class="meta">
+      <strong>事業者：</strong>記事から確認できません<br>
+      <strong>業種：</strong>デジタルマーケティング運用・コンテンツ企画<br>
+      <strong>規模：</strong>記事から確認できません
+    </div>
+
+    <h2>今回の事例</h2>
+    <p>この事例では、AIを「単発の文章作成」に使うのではなく、競合記事の検知→要約→内容分析→自社の既存コンテンツ確認→下書き作成→Slack通知までをつなぐワークフローにしています。手作業で行っていた競合調査や記事ネタ探索の負担を減らし、次に書くべきテーマを見つける流れを作った点がポイントです。記事本文から確認できるのは、Make.comを使ってRSS監視とOpenAI連携を組み、最終確認は人間が行う構成です。</p>
+
+    <h2>どんな課題があったのか</h2>
+    <p>導入前は、競合サイトを見に行って最新記事を確認し、内容を読み、テーマを把握し、自社サイトとの重複や抜けを調べ、下書きを用意してチームに共有する必要がありました。AIを使う前は、主に「書く」「ブレストする」「要約する」用途にとどまっており、作業全体の流れは人手中心だったことが分かります。</p>
+
+    <h2>AIをどう活用したのか</h2>
+    <p>入力</p><p>- 競合ブログのRSSフィードで新着記事を検知</p><p>- 記事URLと取得できる本文テキスト</p><p>- 自社サイトの既存コンテンツ情報（Semrushで確認する情報を含むが、APIで取れない部分は手動確認）</p><p>- ブランドガイドライン、想定読者、文体、記事で触れるべき要点</p><p>↓</p><p>AIによる処理</p><p>- ChatGPTが記事を要約</p><p>- 主題を特定</p><p>- 関連キーワードを抽出</p><p>- 想定読者を整理</p><p>- 記事が答えている質問を抽出</p><p>- さらに、記事が見落としていそうな論点（未検討のユースケース、実例、比較、次に生じそうな疑問など）を推定</p><p>- 自社の既存コンテンツと照合し、重複を避けつつ別角度の切り口を提案</p><p>- 条件を満たした場合、約600語の初稿を生成</p><p>↓</p><p>次のシステム・処理</p><p>- Make.comでRSS監視と分岐処理を実行</p><p>- 必要に応じてSemrushで既存記事や検索意図を確認</p><p>- Google Docsに下書きを保存</p><p>- Slackに通知を送信</p><p>↓</p><p>出力</p><p>- 競合記事の要約</p><p>- キーワードと主題の整理結果</p><p>- 不足していそうな論点の候補</p><p>- 自社向けの推奨コンテンツ角度</p><p>- Google Docs上の下書き</p><p>- Slack通知にまとまった共有情報</p><p>↓</p><p>人間による確認・最終作業</p><p>- 事実確認</p><p>- SEO上の妥当性確認</p><p>- 文章の修正</p><p>- 競合記事との差別化確認</p><p>- 公開可否の最終判断</p><p>- 記事を自動公開はせず、承認ステップを必ず挟む</p>
+
+    <h2>どんな効果があったのか</h2>
+    <p>記事内では売上などの定量成果は確認できません。確認できる効果としては、競合監視と初期リサーチにかかる手作業を減らし、情報収集から下書き準備までを一つの流れにまとめられたこと、またSlack通知で確認先を一本化できたことが挙げられます。</p>
+
+    <h2>なぜこのAI活用が有効だったのか</h2>
+    <p>元記事の内容から読み取れる有効性は、作業を「文章生成」単体ではなく、検知・要約・比較・下書き作成・通知という連続工程に分けた点にあります。さらに、監視対象を最初は少数の競合に絞り、AIに渡す指示を具体化し、取得できない情報は無理に推測させず人間確認に回しているため、誤作動やノイズを抑えやすい構成になっています。これは分析に基づく評価であり、記事本文に明示された実験結果ではありません。</p>
+
+    <h2>この事例から学べること</h2>
+    <p>- AIは1回の回答で終わらせるより、検知→分析→判断補助→下書きまで役割分担させると実務に乗りやすい</p><p>- いきなり全部を自動化せず、まずは競合監視のような限定された1テーマから始めると設計しやすい</p><p>- AIには『何を要約するか』だけでなく『何を見落としとして拾うか』まで指示すると、企画の材料として使いやすくなる</p><p>- 取得できない情報をAIに無理に補完させず、不明点は人が確認する設計が重要</p><p>- 公開前の承認を別工程に分けることで、速度と品質管理を両立しやすい</p>
+
+    <h2>自分で作るなら？・どう応用できる？</h2>
+    <p>仕事への応用例</p><p>1. 競合記事監視ボット</p><p>- 取得: 競合サイトのRSS、Webhook、URL一覧</p><p>- AI処理: 要約、主題分類、検索意図の推定、抜けている論点の抽出</p><p>- 保存: Google SheetsやNotionに記録</p><p>- 通知: Slackやメールに『新着・要注意・要検討』で送信</p><p>- 人間: 自社で書くべきか、既存記事で足りるかを判断</p><p>2. 営業・提案前の業界リサーチ補助</p><p>- 取得: 取引先の公開ニュース、採用ページ、導入事例、決算説明資料</p><p>- AI処理: 事業内容の要約、関心テーマの推定、提案切り口の候補出し</p><p>- 保存: CRMやスプレッドシートに整理</p><p>- 出力: 提案メモの下書き</p><p>- 人間: 提案内容を精査して商談資料へ反映</p><p>3. コンテンツ編集の下書き支援</p><p>- 取得: 既存記事一覧、キーワード、ブランドガイドライン</p><p>- AI処理: 重複回避、構成案作成、見出し案、初稿生成</p><p>- 保存: Google Docs</p><p>- 通知: Slackで編集担当に共有</p><p>- 人間: ファクトチェック、表現調整、公開判断</p><p>4. カスタマー対応の一次分類</p><p>- 取得: 問い合わせメールやフォーム送信内容</p><p>- AI処理: 問い合わせ種別の分類、緊急度判定、返信テンプレート案作成</p><p>- 保存: Excel、Zendesk、Notionなど</p><p>- 通知: 緊急案件のみSlack通知</p><p>- 人間: 回答の最終確認と送信</p><p>プライベート応用例</p><p>1. ニュースの自分用ウォッチリスト</p><p>- 取得: RSSやニュースサイトの見出し</p><p>- AI処理: 自分の関心テーマに合うか判定し、短く要約</p><p>- 保存: NotionやGoogle Sheets</p><p>- 通知: 毎朝メールでまとめる</p><p>2. 学習メモの整理</p><p>- 取得: 読書メモ、YouTube字幕、講義メモ</p><p>- AI処理: 要点抽出、章ごとの整理、復習用Q&amp;A化</p><p>- 保存: NotionやObsidian</p><p>- 出力: 復習ノート</p><p>3. 買い物前の比較メモ作成</p><p>- 取得: 商品ページの仕様、レビュー、価格</p><p>- AI処理: 比較表の作成、用途別の向き不向き整理</p><p>- 保存: スプレッドシート</p><p>- 人間: 最終判断だけ行う</p>
+
+    <h2>確認できない点・注意点</h2>
+    <p>- 企業名や個人名、会社規模は記事から確認できません</p><p>- 数値成果、ROI、作業時間短縮の具体値は確認できません</p><p>- どの程度の精度で下書きが使えたか、どれだけ自動化範囲を広げたかは不明です</p><p>- 取得できない記事への対処は『問題をフラグする』とありますが、具体的な例外処理の設計は記事からは確認できません</p><p>- Semrushのどの機能をどの程度使ったか、API連携の詳細は確認できません</p><p>- 競合記事の本文取得や要約では、著作権・利用規約・個人情報の扱いに注意が必要です</p><p>- AIの要約や推定には誤判定があり得るため、公開前の事実確認は必須です</p>
+
+    <h2>参考記事</h2>
+    <p>How I Automated My Digital Marketing Tasks with ChatGPT</p>
+    <p class="source">
+      <a href="https://dev.to/sanket-parmar/how-i-automated-my-digital-marketing-with-chatgpt-4c0p"
+         target="_blank" rel="noopener noreferrer">
+        https://dev.to/sanket-parmar/how-i-automated-my-digital-marketing-with-chatgpt-4c0p
+      </a>
+    </p>
+
+    <p class="note">
+      ※この記事は公開されている参考記事をAIで整理・分析したものです。
+      確認できない情報は推測せず、応用アイデアは考察として記載しています。
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">AI Small Business Daily</div>
+</footer>
+</body>
+</html>

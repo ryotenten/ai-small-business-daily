@@ -2244,5 +2244,27 @@
       "applicability": 14,
       "reliability": 9
     }
+  },
+  {
+    "date": "2026-12-12",
+    "date_display": "2026.12.12",
+    "company_name": "記事から確認できません",
+    "headline": "ChatGPTで競合記事監視から下書き作成までつなぐデジタルマーケティング自動化",
+    "title": "How I Automated My Digital Marketing Tasks with ChatGPT",
+    "url": "https://dev.to/sanket-parmar/how-i-automated-my-digital-marketing-with-chatgpt-4c0p",
+    "article_filename": "2026-12-12.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-12.html",
+    "search_query": "\"I automated\" ChatGPT workflow",
+    "selection_reason": "1) ID 0はChatGPT/Zapier/Make/n8n系の実務自動化を学ぶ入口として具体ワークフローが出やすく、個人・小規模向けの再現性が高そうです。2) ID 9は『デジタルマーケティング業務をChatGPTで自動化』と明確で、入力→AI処理→出力の流れが本文で具体化されやすいです。3) ID 14は follow-up emails / client notes / proposals など再現しやすい業務が並び、実務応用の具体例候補として有望です。4) ID 5はWhatsApp/Telegram/Gmail/Google Sheetsの組み合わせが見え、メール・チャット・台帳連携の実践例が本文で確認できそうです。5) ID 6はGoogle Workspace StudioでGmail/Sheets/Docs/Calendarをつなぐ明確な業務ワークフローが想像でき、少人数でも応用しやすい候補です。",
+    "adoption_score": 78,
+    "workflow_signature": "競合記事RSS→AIで要約・キーワード抽出・内容ギャップ分析→下書き作成とSlack通知、人手レビュー",
+    "evaluation_reason": "本文から、競合ブログのRSS監視→記事取得→ChatGPTで要約・主要トピック抽出・対象読者推定・不足点分析→Semrush等で既存コンテンツ確認→約600字の下書き生成→Slack通知と人手承認、という具体的な流れが確認できる。一般的なツール（Make/n8n/OpenAI/Slack/Google Docs/SEOツール）で再現しやすく、マーケティング以外にも「新着情報監視→要約→ギャップ抽出→下書き作成」という形で応用しやすい。実務的には競合調査とコンテンツ企画の初動を省力化できるため有用。ただし、成果の定量値や運用の細部は限定的で、記事自体もやや説明寄りなので信頼性は中程度に留めた。",
+    "score_detail": {
+      "specificity": 22,
+      "reproducibility": 20,
+      "usefulness": 18,
+      "applicability": 12,
+      "reliability": 6
+    }
   }
 ]
