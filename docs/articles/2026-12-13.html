@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trigger.devでAIエージェントと長時間ワークフローを「再実行できる仕組み」にする | AI Small Business Daily</title>
+<meta name="description" content="AIエージェントを本番運用すると、途中で失敗したり、画面更新や再デプロイで処理が途切れたりするのが厄介です。Trigger.devは、そうした長時間処理を外部の実行基盤に逃がし、リトライ・キュー・可観測性・リアルタイム表示をまとめて扱えるようにしたサービスです。記事では、TypeScriptでAIエ">
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --text: #202124;
+  --sub: #666a70;
+  --line: #dedfd9;
+  --accent: #1f5d50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+a { color: var(--accent); }
+.wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.site-header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+main { padding: 34px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 46px);
+  margin-bottom: 24px;
+}
+.date {
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 20px;
+}
+h2 {
+  font-size: 20px;
+  margin: 38px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+p { margin: 0 0 16px; }
+.meta {
+  padding: 16px 18px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.source {
+  word-break: break-all;
+}
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.article-list li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.article-list li:first-child { border-top: 0; }
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-list a:hover { text-decoration: underline; }
+footer {
+  padding: 30px 0 50px;
+  color: var(--sub);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;">AI SMALL BUSINESS DAILY</a></p>
+    <p class="tagline">仕事や暮らしで真似できる、実践的なAIワークフロー集。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="date">2026.12.13</div>
+    <h1>Trigger.devでAIエージェントと長時間ワークフローを「再実行できる仕組み」にする</h1>
+
+    <div class="meta">
+      <strong>事業者：</strong>Trigger.dev<br>
+      <strong>業種：</strong>AIエージェント／ワークフロー実行基盤（開発者向けプラットフォーム）<br>
+      <strong>規模：</strong>記事から確認できません
+    </div>
+
+    <h2>今回の事例</h2>
+    <p>AIエージェントを本番運用すると、途中で失敗したり、画面更新や再デプロイで処理が途切れたりするのが厄介です。Trigger.devは、そうした長時間処理を外部の実行基盤に逃がし、リトライ・キュー・可観測性・リアルタイム表示をまとめて扱えるようにしたサービスです。記事では、TypeScriptでAIエージェントやワークフローを作り、フロントエンドへ途中経過を流しながら運用できることが示されています。</p>
+
+    <h2>どんな課題があったのか</h2>
+    <p>記事から確認できる課題は、AI処理やバックグラウンド処理が長時間化すると、タイムアウト、失敗、再デプロイ時の中断、運用の複雑化が起きることです。従来の背景ジョブや自前のcron運用では、再実行、監視、エラー通知、状態追跡を自力で整える必要がありました。</p>
+
+    <h2>AIをどう活用したのか</h2>
+    <p>【記事で確認できるワークフロー】</p><p>入力</p><p>- ユーザーの操作、アプリ内のイベント、あるいはAIエージェントに渡すタスク</p><p>- 文章・データ・外部API結果など、実行中に使うコンテキスト</p><p>↓</p><p>AIによる処理</p><p>- AIエージェントが複雑なタスクを自律的に進める</p><p>- Prompt chainingで複数段階の処理をつなぐ</p><p>- Routingで内容に応じて適切なモデルや処理へ振り分ける</p><p>- Parallelizationで複数のAIタスクを並列実行する</p><p>- Evaluator-optimizerで出力を評価し、改善を繰り返す</p><p>- human-in-the-loopで人の確認を挟む構成も可能</p><p>↓</p><p>次のシステム・処理</p><p>- Trigger.devの基盤で長時間タスクとして実行</p><p>- retry、queue、observability、alertsで失敗や滞留を管理</p><p>- Realtime APIでフロントエンドへ処理状況やLLMストリームを送る</p><p>- versioningにより、実行開始後のタスクはデプロイ変更の影響を受けにくい</p><p>↓</p><p>出力</p><p>- 完了したジョブ</p><p>- 進捗ステータス（進行中・完了・失敗）</p><p>- LLMのストリーミング応答</p><p>- エラー通知、監視画面上の実行履歴、再実行可能なログ</p><p>↓</p><p>人間による確認・最終作業</p><p>- 失敗した実行の確認</p><p>- 必要に応じた手動の再実行や修正</p><p>- human-in-the-loopの判断</p><p>- UI上でユーザーへ途中経過を見せる運用</p><p>【記事から分かる具体例】</p><p>- AIエージェントの長時間実行</p><p>- 複数のLLM呼び出しをつなぐワークフロー</p><p>- ブラウザ操作やPython実行、外部ツール連携を含む処理</p><p>- 失敗時の再試行、監視、通知、実行履歴の追跡</p>
+
+    <h2>どんな効果があったのか</h2>
+    <p>記事では、売上などの直接的な財務数値は確認できません。得られた効果としては、長時間処理のタイムアウト回避、失敗時の再試行、実行状況の可視化、デプロイ変更に強い運用、インフラ管理負荷の軽減が挙げられています。利用企業のコメントとして、運用の再現性や開発速度の向上、バックグラウンドジョブ保守からの解放が示されています。</p>
+
+    <h2>なぜこのAI活用が有効だったのか</h2>
+    <p>有効だった理由は、AIそのものを賢くするというより、AI処理を壊れにくい実行単位に分割して、監視・再試行・状態管理を標準化した点にあります。これは分析ですが、長時間ワークフローは失敗が前提になりやすいため、最初からリトライや可観測性を組み込む設計が運用コストを下げやすいです。さらに、処理をバックエンドに逃がしつつ、進捗をフロントエンドへ返す構成が、ユーザー体験の悪化を防いでいます。</p>
+
+    <h2>この事例から学べること</h2>
+    <p>- AI活用は「生成」だけでなく、実行管理まで含めて設計すると安定しやすい</p><p>- 長い処理は、1本の巨大な処理にせず、段階化すると失敗点を特定しやすい</p><p>- 途中結果を保存しておくと、再実行や再開がしやすい</p><p>- ユーザー向けには、完了後の結果だけでなく進捗表示が価値になる</p><p>- AI出力は一度で完成させるより、評価→修正のループを入れた方が実務に向きやすい</p>
+
+    <h2>自分で作るなら？・どう応用できる？</h2>
+    <p>【自分で作るなら：基本フロー】</p><p>1. データを取得する</p><p>- 例: Google Sheetsの依頼一覧、メール本文、CSV、Notionのタスク、問い合わせフォーム</p><p>2. AIへ渡す</p><p>- ChatGPT API / OpenAI API / Pythonで、要約・分類・抽出・下書き生成を依頼</p><p>3. AIで処理する</p><p>- 例: 優先度判定、テンプレート文作成、類似案件の検索、複数案の生成</p><p>4. 結果を保存する</p><p>- Excel、Google Sheets、Notion、DB、CRMに書き戻す</p><p>5. 通知する</p><p>- Slack、Gmail、Pushoverで「要確認」「完了」「失敗」を送る</p><p>6. 人間が確認する</p><p>- 最終承認、修正、例外処理だけ人が担当</p><p>【仕事への応用例】</p><p>1) 問い合わせ一次仕分け</p><p>- 入力: 問い合わせメールやフォーム送信内容</p><p>- 処理: AIでカテゴリ分類、緊急度判定、返信下書き生成</p><p>- 出力: Google Sheetsに記録し、Slackで担当者に通知</p><p>- 人間: 重要案件だけ確認して送信</p><p>2) 会議メモからタスク化</p><p>- 入力: 議事録テキストや音声文字起こし</p><p>- 処理: AIで決定事項・宿題・期限を抽出</p><p>- 出力: NotionやAsanaにタスク登録</p><p>- 人間: 抽出漏れと優先度を確認</p><p>3) レポートの段階生成</p><p>- 入力: 売上CSV、顧客メモ、KPI一覧</p><p>- 処理: AIで要点要約→異常値の指摘→説明文の下書き作成</p><p>- 出力: Google DocsやPowerPointのたたき台</p><p>- 人間: 数字の整合性と最終表現を修正</p><p>4) コンテンツ制作の分業</p><p>- 入力: 記事テーマ、資料、参考URL</p><p>- 処理: AIで構成案、見出し案、下書き、校正候補を作成</p><p>- 出力: WordPress下書き、Notion、スプレッドシート</p><p>- 人間: 事実確認と編集</p><p>【個人利用の応用例】</p><p>1) メール整理</p><p>- 入力: Gmail受信箱</p><p>- 処理: AIで重要度分類と返信下書き作成</p><p>- 出力: ラベル付けと下書き保存</p><p>- 人間: 必要なものだけ返信</p><p>2) 家計の自動分類</p><p>- 入力: カード明細CSV</p><p>- 処理: AIで支出カテゴリを推定</p><p>- 出力: Google Sheetsに集計</p><p>- 人間: 例外項目だけ修正</p><p>3) 学習メモの再利用</p><p>- 入力: 読書メモや講義メモ</p><p>- 処理: AIで要約、Q&amp;A化、復習カード化</p><p>- 出力: NotionやAnki向けテキスト</p><p>- 人間: 誤りを確認して学習に使う</p>
+
+    <h2>確認できない点・注意点</h2>
+    <p>記事から確認できない点として、実際の導入手順、どの業務でどの程度の工数削減があったか、具体的な成功指標、料金体系の詳細、どの顧客がどの構成を採用しているかは分かりません。注意点として、AIワークフローでは誤分類・誤生成・外部API失敗・権限管理・個人情報の取り扱いを人間が確認する必要があります。特に人の判断が必要な承認、法務、医療、与信のような領域では、自動化の範囲を狭く設計する方が安全です。</p>
+
+    <h2>参考記事</h2>
+    <p>Trigger.dev | Open source platform for durable AI agents</p>
+    <p class="source">
+      <a href="https://trigger.dev/"
+         target="_blank" rel="noopener noreferrer">
+        https://trigger.dev/
+      </a>
+    </p>
+
+    <p class="note">
+      ※この記事は公開されている参考記事をAIで整理・分析したものです。
+      確認できない情報は推測せず、応用アイデアは考察として記載しています。
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">AI Small Business Daily</div>
+</footer>
+</body>
+</html>

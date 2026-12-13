@@ -2266,5 +2266,27 @@
       "applicability": 12,
       "reliability": 6
     }
+  },
+  {
+    "date": "2026-12-13",
+    "date_display": "2026.12.13",
+    "company_name": "Trigger.dev",
+    "headline": "Trigger.devでAIエージェントと長時間ワークフローを「再実行できる仕組み」にする",
+    "title": "Trigger.dev | Open source platform for durable AI agents",
+    "url": "https://trigger.dev/",
+    "article_filename": "2026-12-13.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-13.html",
+    "search_query": "\"I built\" AI automation workflow",
+    "selection_reason": "0はAIワークフロー基盤・エージェント/バックエンド連携が明確で、本文に具体的な実装パターンがありそうです。9はdurable agents/workflowsの基盤で、少人数でも再現しやすい実務フローの設計例が見込めます。10はアプリ連携を含む個人向け実践チュートリアルで、入力→AI処理→出力の流れが具体化されている可能性が高いです。6は個人のサイドハッスル運用で、再現可能な定型業務自動化の具体例が期待できます。2はマーケ用途ですが、動画内で実務的なChatGPTワークフローやアプリ連携が紹介される可能性があり、本文/内容確認の価値があります。",
+    "adoption_score": 88,
+    "workflow_signature": "長時間実行が必要な業務タスク→AIで分岐・実行・再試行・監視→フロントエンド反映／通知／記録",
+    "evaluation_reason": "本文から、AIエージェントや長時間ジョブをTypeScriptで実装し、リトライ・キュー・観測性・人手介入・ストリーミング・外部ツール連携まで含む実運用ワークフローが確認できる。入力→AI処理→出力の流れも明確で、単なる製品紹介にとどまらず、durable agent/workflow の構成要素が具体的に書かれている。メールや要約系の単発自動化ではなく、失敗耐性のある業務オーケストレーション基盤として横展開しやすく、社内業務、CS、営業、データ処理、RPA代替など複数領域に応用できる。情報信頼性も、本文に機能説明・使い方・顧客事例・自社運用例があり高め。",
+    "score_detail": {
+      "specificity": 22,
+      "reproducibility": 23,
+      "usefulness": 20,
+      "applicability": 14,
+      "reliability": 9
+    }
   }
 ]
