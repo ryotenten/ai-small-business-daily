@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>入力→分類→下書き→人間承認まで回す「AIエージェント」活用ワークフロー10選 | AI Small Business Daily</title>
+<meta name="description" content="この記事は、単なるチャットボットではなく「入力を受けて、必要なツールを選び、途中で人間承認を挟みながら、最後まで業務を終える」AIエージェントの実務例を整理したものです。元記事では、まず所有者・入力・出力・成功指標が明確な業務を選び、読み取り専用から始め、失敗ケースを先に試すことが推奨されています。">
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --text: #202124;
+  --sub: #666a70;
+  --line: #dedfd9;
+  --accent: #1f5d50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+a { color: var(--accent); }
+.wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.site-header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+main { padding: 34px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 46px);
+  margin-bottom: 24px;
+}
+.date {
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 20px;
+}
+h2 {
+  font-size: 20px;
+  margin: 38px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+p { margin: 0 0 16px; }
+.meta {
+  padding: 16px 18px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.source {
+  word-break: break-all;
+}
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.article-list li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.article-list li:first-child { border-top: 0; }
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-list a:hover { text-decoration: underline; }
+footer {
+  padding: 30px 0 50px;
+  color: var(--sub);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;">AI SMALL BUSINESS DAILY</a></p>
+    <p class="tagline">仕事や暮らしで真似できる、実践的なAIワークフロー集。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="date">2026.12.14</div>
+    <h1>入力→分類→下書き→人間承認まで回す「AIエージェント」活用ワークフロー10選</h1>
+
+    <div class="meta">
+      <strong>事業者：</strong>記事から確認できません<br>
+      <strong>業種：</strong>AIエージェントの業務ワークフロー解説記事<br>
+      <strong>規模：</strong>記事から確認できません
+    </div>
+
+    <h2>今回の事例</h2>
+    <p>この記事は、単なるチャットボットではなく「入力を受けて、必要なツールを選び、途中で人間承認を挟みながら、最後まで業務を終える」AIエージェントの実務例を整理したものです。元記事では、まず所有者・入力・出力・成功指標が明確な業務を選び、読み取り専用から始め、失敗ケースを先に試すことが推奨されています。実例としては、問い合わせ対応、IT申請、会議準備、書類受付、調査、レポート作成、フィードバック整理など、比較的境界がはっきりした業務が挙げられています。</p>
+
+    <h2>どんな課題があったのか</h2>
+    <p>元記事が指摘している課題は、業務が「曖昧なままAIに丸投げされがち」なことです。たとえば、単に『サポートをやってほしい』ではなく、何を入力にし、どの判断をAIに任せ、どこで人間が止めるのかが決まっていないと、誤判定や権限逸脱が起きやすくなります。また、固定ルールで十分な業務までエージェント化すると、かえって複雑で運用しづらくなります。</p>
+
+    <h2>AIをどう活用したのか</h2>
+    <p>【元記事で確認できる事実】</p><p>AIエージェントは、単なる回答生成ではなく、モデルがワークフローの一部を指揮し、情報取得やアクション実行のためにツールを選ぶ仕組みとして説明されています。実務では、モデル・ツール・指示に加えて、権限、状態、検証、終了条件が必要です。</p><p>【代表的な実装フロー（元記事の記述に基づく）】</p><p>入力（例: フォーム、メール、チケット、カレンダー予定、アップロード書類）</p><p>↓</p><p>AIによる処理（例: 内容抽出、分類、必要情報の不足確認、関連ポリシーや履歴の参照、下書き作成、例外の検知）</p><p>↓</p><p>次のシステム・処理（例: CRM、チケット管理、文書検索、在庫・注文システム、分析基盤、タスク管理への参照またはドラフト更新）</p><p>↓</p><p>出力（例: 返信案、優先度、カテゴリ、ブリーフィング、構造化レコード、証拠付きの要約、レポート草案）</p><p>↓</p><p>人間による確認・最終作業（例: 価格、返金、権限変更、外部送信、公開、例外対応の承認）</p><p>【元記事にある具体例】</p><p>- リード選別: 問い合わせを読み、資格条件を確認し、不足情報を集め、CRM下書きを作る</p><p>- サポート一次対応: チケットを分類し、ポリシーと注文情報を参照し、返信案を作る</p><p>- IT申請レビュー: ソフトウェアやアクセス申請を、許可済みツールと権限ポリシーで照合する</p><p>- 会議準備: カレンダーと参加者情報から、関連記録や論点を集めてブリーフィングを作る</p><p>- 書類受付: 申請書や請求書から項目を抽出し、形式チェックと不足確認を行う</p><p>- 調査: 許可済みソースを検索し、根拠付きドラフトを作る</p><p>- 指標レポート: 定義済み指標を取得し、欠損確認と集計を行う</p><p>- フィードバック整理: サポート票やアンケートをまとめ、製品課題候補を作る</p><p>- コンテンツ制作: 承認済みブリーフに基づき、調査・下書き・事実確認を行う</p><p>- 例外処理: 失敗したワークフローのログを見て、既知の失敗類型を特定し、復旧案を出す</p><p>【人間が担う範囲】</p><p>元記事では、外部送信、返金、契約、アクセス変更、破壊的編集、採用判断、医療判断、法的助言、融資、送金など、権利や健康・雇用・重大な金銭に関わる行為は人間の確認が必要とされています。</p>
+
+    <h2>どんな効果があったのか</h2>
+    <p>記事内では、売上などの定量的な成果は確認できません。確認できる効果としては、手作業での一次仕分けの削減、下書き作成の高速化、例外の早期発見、監査可能なログの確保、返信や処理の初動短縮が挙げられます。元記事は特に『完成度の高いデモ』より『境界の明確な小さなワークフロー』のほうが実運用で有用だと示しています。</p>
+
+    <h2>なぜこのAI活用が有効だったのか</h2>
+    <p>【分析】このワークフローが有効になりやすい理由は、AIに「自由な判断」ではなく「限定された役割」を与えているからです。入力、出力、成功条件、権限、停止条件が明確だと、AIは分類・抽出・要約・候補生成に集中でき、人間は承認や例外判断に集中できます。加えて、読み取り専用から始めて失敗ケースを先に試すため、運用前に壊れ方を把握しやすい点も強みです。</p>
+
+    <h2>この事例から学べること</h2>
+    <p>- まず『何を完了させるか』を1つに絞ると設計しやすい</p><p>- AIは万能な自動化ではなく、曖昧さがある部分だけに使うと安定しやすい</p><p>- 返金・送金・権限変更・外部送信のような高リスク操作は、人間承認を前提にする</p><p>- 失敗時に黙って進めず、止まって人に引き継ぐ設計が重要</p><p>- 事前に異常系テストを作ると、実運用での事故を減らしやすい</p><p>- 成果は文章の上手さではなく、正しい完了・エスカレーション・再現性で測るべき</p><p>- 固定ルールで足りるなら、無理にエージェント化しないほうがよい</p>
+
+    <h2>自分で作るなら？・どう応用できる？</h2>
+    <p>【自分で作るなら：基本構成】</p><p>1. データ取得</p><p>- Gmail、フォーム、Slack、Google Sheets、Notion、CSV、Webhookなどから入力を集める</p><p>2. AIへ渡す</p><p>- ChatGPT、OpenAI API、またはPythonからLLMに投入</p><p>- 併せて社内ルール、FAQ、過去記録、商品情報を渡す</p><p>3. AIで処理</p><p>- 分類、要約、項目抽出、不足情報の洗い出し、下書き生成、優先度付け</p><p>4. 保存</p><p>- Excel、Google Sheets、Notion、CRM、チケットシステム、データベースへ書き戻し</p><p>5. 通知</p><p>- Slack、メール、Pushoverで人間に承認依頼や例外通知</p><p>6. 人間が確認</p><p>- 承認、修正、例外対応、公開、送信、最終登録</p><p>【仕事への応用例】</p><p>1) 問い合わせ一次仕分け</p><p>- 入力: Gmailや問い合わせフォームの本文</p><p>- AI処理: 要件分類、緊急度推定、不足情報の抽出、返信草案作成</p><p>- 出力: Google Sheetsの対応表、Slack通知、Gmail下書き</p><p>- 人間: 重要案件だけ送信前に確認</p><p>2) 会議準備の自動化</p><p>- 入力: Calendar予定、参加者名、関連案件メモ</p><p>- AI処理: 直近の議事録や案件メモを要約し、論点と未解決事項を整理</p><p>- 出力: Notionの会議ブリーフ、Google Docsの下書き</p><p>- 人間: 必要に応じて追記して共有</p><p>3) 請求書・申請書の受付</p><p>- 入力: PDFや画像ファイル</p><p>- AI処理: 文書種別判定、項目抽出、欠落項目チェック</p><p>- 出力: Google SheetsやDBに構造化保存、欠損はメールで差し戻し</p><p>- 人間: 金額や例外のみ確認</p><p>4) フィードバック整理</p><p>- 入力: サポートチケット、アンケート、レビュー</p><p>- AI処理: テーマ分類、重複統合、具体例抽出</p><p>- 出力: 週次レポート、Jira/Notionの改善候補一覧</p><p>- 人間: 優先度付けを決める</p><p>【個人利用への応用例】</p><p>1) 旅行準備のブリーフ作成</p><p>- 入力: 予約メール、カレンダー、持ち物メモ</p><p>- AI処理: 日程整理、必要書類・持ち物・移動手段の抽出</p><p>- 出力: 1枚の旅程メモ、ToDoリスト</p><p>2) 重要メールの下書き</p><p>- 入力: 相手のメール本文と自分の要点</p><p>- AI処理: 敬語整形、論点整理、返答案作成</p><p>- 出力: Gmail下書き</p><p>- 人間: 送信前に最終確認</p><p>3) 家計や領収書の整理</p><p>- 入力: レシート画像、明細CSV</p><p>- AI処理: 店舗名・金額・日付の抽出、カテゴリ分類</p><p>- 出力: Google Sheetsの家計簿</p><p>- 人間: 例外だけ確認</p><p>【実装を始めやすい順】</p><p>- まずは『読むだけ』『下書きだけ』で作る</p><p>- 次に『承認が必要な操作』を足す</p><p>- 最後に、権限が必要な書き込みを限定的に追加する</p>
+
+    <h2>確認できない点・注意点</h2>
+    <p>元記事からは、実際にどの企業が運用しているか、導入後の具体的な数値成果、使用した製品名の全容、どの規模の組織向けかは確認できません。また、個人情報、機密情報、法務・医療・採用・融資・送金のような高リスク領域では、人間確認と各組織・法域のルールが必須です。さらに、プロンプト注入や誤ったソース参照による権限逸脱を防ぐため、信頼できるソースの優先順位、ログ記録、停止条件、再試行上限を事前に定義する必要があります。</p>
+
+    <h2>参考記事</h2>
+    <p>AI Agent Examples: 10 Practical Business Use Cases</p>
+    <p class="source">
+      <a href="https://barcelonacodeschool.com/ai-agent-examples-use-cases/"
+         target="_blank" rel="noopener noreferrer">
+        https://barcelonacodeschool.com/ai-agent-examples-use-cases/
+      </a>
+    </p>
+
+    <p class="note">
+      ※この記事は公開されている参考記事をAIで整理・分析したものです。
+      確認できない情報は推測せず、応用アイデアは考察として記載しています。
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">AI Small Business Daily</div>
+</footer>
+</body>
+</html>
