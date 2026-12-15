@@ -2310,5 +2310,27 @@
       "applicability": 12,
       "reliability": 10
     }
+  },
+  {
+    "date": "2026-12-16",
+    "date_display": "2026.12.16",
+    "company_name": "Vannor",
+    "headline": "ソロ起業家のマーケ業務をAIで分担する：Vannorの「下書き・要約・配信」ワークフロー",
+    "title": "AI Marketing Workflow for Solopreneurs - Vannor",
+    "url": "https://vannor.ai/blog/ai-marketing-workflow-for-solopreneurs",
+    "article_filename": "2026-12-16.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-16.html",
+    "search_query": "solopreneur AI workflow automation",
+    "selection_reason": "1) 0 は『ChatGPT自体をブラウザ操作＋AIエージェントで自動化』という、入力→AI処理→出力→人手調整の流れが本文で具体化されやすく、再現性も高そうです。2) 1 はソロプレナー向けの定型業務自動化で、メール・顧客対応・リード管理など応用範囲が広く、本文に具体ワークフローがある可能性が高いです。3) 6 は follow-up emails、client notes、proposals など実務の反復作業をまとめて自動化した事例として、真似しやすい具体例が期待できます。4) 8 は prospect names / pain points / offer を入力して個別化文面を生成する営業・マーケ系ワークフローで、少人数でも再現しやすく価値が明確です。5) 10 はフォーム入力やボタン操作まで含む Computer-Using Agent の解説で、PDFやWebフォーム処理など実務ワークフローへ展開しやすい候補です。",
+    "adoption_score": 80,
+    "workflow_signature": "マーケティング課題の記録→AIで研究・下書き・要約・配信案生成→メール/投稿/レポートの下書き作成と自動送信・記録",
+    "evaluation_reason": "本文から、ソロプレナー向けに『研究→下書き→編集→配信→レポート』をつなぐ具体的な運用手順が確認でき、入力・AI処理・出力の流れも明確です。特に、週次のマーケティング作業を曜日別に分解し、ブログ・メール・SNS・アウトリーチ・分析まで同一のAI支援パイプラインにまとめている点は、実装イメージが持ちやすいです。一般的なツール（AIライティング、メール配信、SNS予約、自動化ツール）で再現しやすく、他の個人業務や小規模チームにも横展開しやすい構造です。信頼性は広告要素があるものの、手順説明が具体的で、単なる概念論ではないため一定評価できます。",
+    "score_detail": {
+      "specificity": 20,
+      "reproducibility": 21,
+      "usefulness": 20,
+      "applicability": 12,
+      "reliability": 7
+    }
   }
 ]
