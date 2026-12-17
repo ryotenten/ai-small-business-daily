@@ -2332,5 +2332,27 @@
       "applicability": 12,
       "reliability": 8
     }
+  },
+  {
+    "date": "2026-12-17",
+    "date_display": "2026.12.17",
+    "company_name": "Daniyal-Rashid-00 / whatsapp-automation-multi-account",
+    "headline": "WhatsAppの問い合わせをAIで仕分け・自動返信する多アカウント対応ワークフロー",
+    "title": "lead-automation · GitHub Topics",
+    "url": "https://github.com/topics/lead-automation",
+    "article_filename": "2026-12-17.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-17.html",
+    "search_query": "site:github.com AI automation workflow OpenAI",
+    "selection_reason": "本文確認の価値が高い順に、具体的な入出力と業務連携が見えやすいものを優先しました。3はn8n＋OpenAI＋CRMで営業/通話データを構造化する実務ワークフローが読み取れ、再現性が高そうです。9はブラウザ操作をLLMで自動化するため、フォーム入力や業務サイト処理など幅広く応用できる可能性があります。13は個人/小規模事業の自動化実例として、ChatGPTと自動化を組み合わせたサイドハッスル運用の具体例が期待できます。18はアプリ接続や実運用の流れが示されそうで、個人の生産性ワークフローとして再現性が見込めます。12はPC上の整理・運用をChatGPTで行う実践例の可能性があり、日常業務への転用価値があります。",
+    "adoption_score": 78,
+    "workflow_signature": "WhatsApp受信メッセージ・広告由来のリード→AIで意図判定・自動応答・送信抑制調整→返信処理とリード対応を継続運用",
+    "evaluation_reason": "本文から、WhatsAppの複数アカウント対応、受信メッセージの自動応答、リード獲得メッセージの処理、24/7顧客対応、AIフォールバック、レート制御まで確認でき、実運用のワークフローとして具体性は十分です。Node.js/Python/UI/Geminiなど一般的な構成で再現可能性も高く、問い合わせ初動対応・リード対応・サポート一次受けにそのまま応用できます。既存の『メール/問い合わせ→AI分類→返信』系とは入力チャネルと運用形態が少し異なり、メッセージング中心の顧客対応自動化として別レシピ扱いにできます。情報信頼性も、説明文だけでなく実装スタックと用途が本文で確認できるため高めです。",
+    "score_detail": {
+      "specificity": 20,
+      "reproducibility": 19,
+      "usefulness": 18,
+      "applicability": 12,
+      "reliability": 9
+    }
   }
 ]
