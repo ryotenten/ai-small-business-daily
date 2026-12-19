@@ -2376,5 +2376,27 @@
       "applicability": 14,
       "reliability": 8
     }
+  },
+  {
+    "date": "2026-12-20",
+    "date_display": "2026.12.20",
+    "company_name": "TheCryptoQuill",
+    "headline": "Notion・ChatGPT・Zapierでコンテンツ運用を自動化した個人クリエイターのワークフロー",
+    "title": "I Automated My Content Side Hustle with Notion, ChatGPT ...",
+    "url": "https://hackernoon.com/i-automated-my-content-side-hustle-with-notion-chatgpt-and-zapier-heres-the-exact-workflow",
+    "article_filename": "2026-12-20.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-20.html",
+    "search_query": "\"I automated\" ChatGPT workflow",
+    "selection_reason": "本文確認の価値が高い順に選びました。1はNotion＋ChatGPT＋Zapierの具体的なコンテンツ業務フローが期待でき、再現性が高いです。5はメール返信や請求書処理など実務寄りの自動化で、承認や例外処理まで見られる可能性があります。13はFollow-up email、client notes、proposal作成など個人の業務削減に直結しそうです。0はYouTube事例ですがChatGPT＋Zapierの業務自動化の全体像が見える可能性があります。4はブラウザ自動化＋AIエージェントというやや特殊ですが、手順が具体なら汎用的なワークフローとして有用です。",
+    "adoption_score": 82,
+    "workflow_signature": "コンテンツ案→AIでアイデア出し・アウトライン化→記事下書きと配信/台帳連携",
+    "evaluation_reason": "本文から、ChatGPTでコンテンツ案出しとアウトライン作成、Notionでコンテンツ管理、Zapierでステータス変更をトリガーにSNS投稿・ニュースレター下書き・Airtable記録へ流す実運用が確認できる。入力・AI処理・出力の流れが明確で、個人クリエイターや小規模事業が一般的なツールで再現しやすい。実用面では、アイデア生成と配信周辺の定型作業を減らし、作業量増加と運用の一貫性向上に寄与する。構造としても、コンテンツ制作だけでなく、タスク管理→AI下書き→自動配信/記録という形に横展開しやすい。定量成果は弱いが、実装手順と制約（Zapier課金、Twitter制限など）まで具体的に書かれており、信頼性は十分と判断する。",
+    "score_detail": {
+      "specificity": 21,
+      "reproducibility": 20,
+      "usefulness": 18,
+      "applicability": 13,
+      "reliability": 10
+    }
   }
 ]
