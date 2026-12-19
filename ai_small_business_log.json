@@ -2354,5 +2354,27 @@
       "applicability": 12,
       "reliability": 9
     }
+  },
+  {
+    "date": "2026-12-19",
+    "date_display": "2026.12.19",
+    "company_name": "Delight.aiのContent Engineer（記事内で個人名は確認できません）",
+    "headline": "毎日のタスク整理をAIに任せるワークフロー：Delight.aiのコンテンツ担当が実践する設計手順",
+    "title": "How to Build an AI Workflow (My Step-by-Step Process)",
+    "url": "https://delight.ai/blog/ai-workflow/how-to-build-an-ai-workflow",
+    "article_filename": "2026-12-19.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-19.html",
+    "search_query": "\"AI workflow\" automation \"how I\"",
+    "selection_reason": "本文確認の価値が高い順に、まず実装寄りで具体ワークフローが見込めるものを優先しました。8はChatGPT APIで業務プロセスを自動化する記事で、入力→AI処理→出力→人手の流れが具体化しやすいです。9はOperator/CUAでフォーム入力や画面操作まで含むため、Gmail/Sheets/RPA系にも応用しやすい実務例になりそうです。11はClaude CodeでAIワークフローを組む方法で、手順の分解や再現可能な設計論が得られる可能性があります。2はAIワークフローの作り方をステップで説明しており、具体事例の整理に向いています。1はソロプレナー向けの定型業務自動化で、メール・顧客対応・管理業務など再現可能な小規模ワークフローが期待できます。",
+    "adoption_score": 83,
+    "workflow_signature": "反復業務の手順・データ源→AIで整理し実行順を文書化→再利用可能なワークフローとして保存・定期運用",
+    "evaluation_reason": "採用可。本文では、反復タスクを選ぶ→必要なデータ源を洗い出す→AIと一緒に実践して手順を記録する→良し悪しを見直す→正式なワークフロー化→ドライランで調整→スケジュール運用→継続更新、という再現可能な設計プロセスが具体的に示されている。入力・処理・出力は特定業務に閉じず、会議メモ、Slack、Jira、カレンダーなど複数ソースの統合にも展開できるため応用可能性も高い。実装例が自分のTo-do管理で明確に書かれており、単なる概念論ではなく運用経験ベースと判断できる。過去事例と完全一致する入力・処理・出力ではなく、ワークフロー設計そのものを扱う点で別物として扱える。",
+    "score_detail": {
+      "specificity": 21,
+      "reproducibility": 22,
+      "usefulness": 18,
+      "applicability": 14,
+      "reliability": 8
+    }
   }
 ]
