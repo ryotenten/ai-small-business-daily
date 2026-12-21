@@ -2398,5 +2398,27 @@
       "applicability": 13,
       "reliability": 10
     }
+  },
+  {
+    "date": "2026-12-21",
+    "date_display": "2026.12.21",
+    "company_name": "記事から確認できません（Lian L.の個人投稿）",
+    "headline": "Claudeとn8nで業務フローを8分で組む：自然言語から自動化JSONを生成するワークフロー",
+    "title": "I automated my entire workflow in 8 minutes. | Lian L.",
+    "url": "https://www.linkedin.com/posts/lianlim_i-automated-my-entire-workflow-in-8-minutes-activity-7399526692597329920-x1yi",
+    "article_filename": "2026-12-21.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-21.html",
+    "search_query": "\"I automated\" ChatGPT workflow",
+    "selection_reason": "本文確認の価値が高い順に、具体的な作業フローが見えやすいものを優先しました。8はメール・顧客ノート・提案書など再現しやすい実務ワークフローが本文で展開されそうです。2は“8分で全部自動化”という具体性があり、実装手順が書かれている可能性が高いです。0は初心者向けにツール選定ではなくワークフロー設計の入口が整理されている可能性があります。1はブラウザ自動化＋AIエージェントという再現性の高い組み合わせが示唆されます。7はPMの日常業務の自動化事例が出る余地があり、仕事への応用例として確認価値があります。",
+    "adoption_score": 78,
+    "workflow_signature": "自然文で要件入力→AIがn8n用ワークフローJSONを生成→貼り付けて自動化を即構築",
+    "evaluation_reason": "本文から、Claudeにやりたいことを自然文で伝えるとn8nのJSONを生成し、そのまま貼り付けて動かす実装フローが確認できる。入力・AI処理・出力が明確で、個人や中小企業でもClaude Desktop、Node.js、MCP、n8nで再現しやすい。メール、リード、社内業務、定型通知など多くの自動化に横展開でき、ワークフローの構造も汎用的。定量の8分という主張は広告色があるが、実際にセットアップ手順と利用イメージが示されており、実用レシピとしては採用価値がある。",
+    "score_detail": {
+      "specificity": 19,
+      "reproducibility": 22,
+      "usefulness": 18,
+      "applicability": 13,
+      "reliability": 6
+    }
   }
 ]

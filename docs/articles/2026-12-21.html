@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudeとn8nで業務フローを8分で組む：自然言語から自動化JSONを生成するワークフロー | AI Small Business Daily</title>
+<meta name="description" content="この事例で面倒だったのは、n8nで自動化フローを作る際に、接続やデバッグ、テストに時間がかかることです。投稿者はClaudeにやりたいことを文章で伝え、Claudeがn8n用のJSONを生成し、それを貼り付けるだけでワークフローを作成したと説明しています。記事から確認できるのは、自然言語→JSON→">
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --text: #202124;
+  --sub: #666a70;
+  --line: #dedfd9;
+  --accent: #1f5d50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+a { color: var(--accent); }
+.wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.site-header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+main { padding: 34px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 46px);
+  margin-bottom: 24px;
+}
+.date {
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 20px;
+}
+h2 {
+  font-size: 20px;
+  margin: 38px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+p { margin: 0 0 16px; }
+.meta {
+  padding: 16px 18px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.source {
+  word-break: break-all;
+}
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.article-list li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.article-list li:first-child { border-top: 0; }
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-list a:hover { text-decoration: underline; }
+footer {
+  padding: 30px 0 50px;
+  color: var(--sub);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;">AI SMALL BUSINESS DAILY</a></p>
+    <p class="tagline">仕事や暮らしで真似できる、実践的なAIワークフロー集。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="date">2026.12.21</div>
+    <h1>Claudeとn8nで業務フローを8分で組む：自然言語から自動化JSONを生成するワークフロー</h1>
+
+    <div class="meta">
+      <strong>事業者：</strong>記事から確認できません（Lian L.の個人投稿）<br>
+      <strong>業種：</strong>業務自動化・ノーコード/ローコード運用<br>
+      <strong>規模：</strong>記事から確認できません
+    </div>
+
+    <h2>今回の事例</h2>
+    <p>この事例で面倒だったのは、n8nで自動化フローを作る際に、接続やデバッグ、テストに時間がかかることです。投稿者はClaudeにやりたいことを文章で伝え、Claudeがn8n用のJSONを生成し、それを貼り付けるだけでワークフローを作成したと説明しています。記事から確認できるのは、自然言語→JSON→n8nへの貼り付け、という最短ルートで自動化を組んだ点です。</p>
+
+    <h2>どんな課題があったのか</h2>
+    <p>記事では、n8nのワークフロー構築は難しく、経験者でも接続ミスで壊れやすいこと、2〜3個のワークフローで挫折する人が多いことが課題として挙げられています。導入前は、調査、接続、デバッグ、テストに時間がかかっていたと書かれています。</p>
+
+    <h2>AIをどう活用したのか</h2>
+    <p>入力：実現したい業務フローを自然言語でClaudeに指示する。</p><p>↓</p><p>AIによる処理：Claudeが要件を解釈し、n8nで使えるJSONを生成する。投稿文では、Claudeがn8nのノード構造を理解し、妥当なJSONを出力すると説明されています。</p><p>↓</p><p>次のシステム・処理：そのJSONをn8nに貼り付けてフローとして読み込む。</p><p>↓</p><p>出力：n8n上の自動化ワークフロー。</p><p>↓</p><p>人間による確認・最終作業：貼り付け後に動作確認を行い、必要に応じて微調整する流れが想定されますが、記事本文でどこまで人間が修正したかは確認できません。</p><p>AIが担当しているのは、要件の解釈、ワークフロー構造の生成、n8n向けJSONの作成です。少なくとも投稿上は、手作業でノードをつなぐ代わりに、AIが設定ファイルをまとめて出力する役割を担っています。</p>
+
+    <h2>どんな効果があったのか</h2>
+    <p>投稿では、ワークフロー作成時間が従来の約2.5時間から8分になったとされ、時間面では18倍速いと述べられています。金銭的な売上増加の実績値は記事から確認できませんが、作成時間の大幅短縮によって、より多くの自動化を短時間で実装できる効果が示されています。</p>
+
+    <h2>なぜこのAI活用が有効だったのか</h2>
+    <p>うまく機能した理由は、ワークフロー設計の複雑さをAIに吸収させた点にあります。n8nの画面上で一つずつ作るのではなく、AIに完成形のJSONを出させるため、接続ミスや設定漏れが減りやすい構造です。これは分析ですが、要件定義を文章で表現できる作業では、GUI操作よりも自然言語からの生成のほうが速くなる可能性があります。</p>
+
+    <h2>この事例から学べること</h2>
+    <p>再利用しやすいポイントは、作業そのものを自動化する前に「ワークフロー定義」をAIに作らせていることです。つまり、AIにやらせるべきなのは実行ではなく、まず設計や設定の初稿作成です。また、最初から完璧を狙わず、JSONやテンプレートを叩き台にして人間が確認する流れは、他の自動化ツールにも移植しやすい考え方です。</p>
+
+    <h2>自分で作るなら？・どう応用できる？</h2>
+    <p>自分で作るなら、次のような流れにできます。</p><p>1. 既存の作業手順やトリガー条件をメモにする（例：問い合わせメール、Googleフォーム、CSV、Slack投稿）。</p><p>2. その内容をChatGPTやClaudeに渡し、n8n、Make、Zapier向けのフロー案や設定JSON/YAMLを作らせる。</p><p>3. AIに「入力→分岐→抽出→保存→通知」までの流れを整理させる。</p><p>4. 出力先をGoogle Sheets、Notion、Airtable、Gmail、Slackなどに固定して実装する。</p><p>5. 生成物をそのまま貼るのではなく、実データでテストして、人間が例外処理を確認する。</p><p>仕事への応用例:</p><p>- 問い合わせメールの振り分け：Gmailの新着メールを取得→Claudeで「営業」「サポート」「請求」などに分類→SlackやNotionに振り分け→担当者が最終確認。</p><p>- 見込み顧客リスト作成：フォーム回答やCSVを取得→AIで業種名・会社名・重複の有無を整形→Google Sheetsへ保存→営業担当へ通知。</p><p>- 定型レポート作成：売上CSVやアクセスログを取得→AIで要点を要約→Google DocsやNotionにレポート出力→人間が数値を確認して送信。</p><p>- サポート一次対応：問い合わせ本文を取得→AIで内容分類と返信案を生成→Zendesk、メール、Slackなどに下書き出力→人間が送信可否を判断。</p><p>個人利用の応用例:</p><p>- 家計ログ整理：レシートや明細CSVを取り込み→AIでカテゴリ分類→Google Sheetsへ集計→月末に確認。</p><p>- 旅行準備：行き先、日程、予算を入力→AIで持ち物・移動・候補店を整理→Notionやメモアプリへ出力→手動で確定。</p><p>- 読書メモ整理：読書メモやハイライトを投入→AIでテーマ別に要約→ObsidianやNotionへ保存→あとで参照。</p>
+
+    <h2>確認できない点・注意点</h2>
+    <p>記事からは、実際のn8n構成、生成されたJSONの内容、どの業務に使ったか、どの程度の確認を人間が行ったかは確認できません。投稿は個人の体験談であり、再現性は環境やワークフローの複雑さに左右されます。また、業務データをAIに渡す場合は、機密情報、個人情報、APIキーの取り扱いに注意が必要です。AIが生成したJSONや設定は、そのまま本番投入せず、テスト環境で検証する前提で使うべきです。</p>
+
+    <h2>参考記事</h2>
+    <p>I automated my entire workflow in 8 minutes. | Lian L.</p>
+    <p class="source">
+      <a href="https://www.linkedin.com/posts/lianlim_i-automated-my-entire-workflow-in-8-minutes-activity-7399526692597329920-x1yi"
+         target="_blank" rel="noopener noreferrer">
+        https://www.linkedin.com/posts/lianlim_i-automated-my-entire-workflow-in-8-minutes-activity-7399526692597329920-x1yi
+      </a>
+    </p>
+
+    <p class="note">
+      ※この記事は公開されている参考記事をAIで整理・分析したものです。
+      確認できない情報は推測せず、応用アイデアは考察として記載しています。
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">AI Small Business Daily</div>
+</footer>
+</body>
+</html>
