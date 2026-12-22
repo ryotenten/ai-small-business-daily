@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フォーム入力を自動で振り分け、HubSpotとSlackへつなぐAIワークフローの作り方 | AI Small Business Daily</title>
+<meta name="description" content="この記事で扱われているのは、複数のAIワークフロー自動化ツールを使って、同じ業務フローを実際に組み直しながら比較した事例です。面倒だったのは、「次のツールならもっときれいに作れるかも」と乗り換えを繰り返し、半完成の自動化が増えていったことでした。最終的には、用途ごとにツールの向き不向きが違うと整理し">
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --text: #202124;
+  --sub: #666a70;
+  --line: #dedfd9;
+  --accent: #1f5d50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+a { color: var(--accent); }
+.wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.site-header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+main { padding: 34px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 46px);
+  margin-bottom: 24px;
+}
+.date {
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 20px;
+}
+h2 {
+  font-size: 20px;
+  margin: 38px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+p { margin: 0 0 16px; }
+.meta {
+  padding: 16px 18px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.source {
+  word-break: break-all;
+}
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.article-list li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.article-list li:first-child { border-top: 0; }
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-list a:hover { text-decoration: underline; }
+footer {
+  padding: 30px 0 50px;
+  color: var(--sub);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;">AI SMALL BUSINESS DAILY</a></p>
+    <p class="tagline">仕事や暮らしで真似できる、実践的なAIワークフロー集。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="date">2026.12.22</div>
+    <h1>フォーム入力を自動で振り分け、HubSpotとSlackへつなぐAIワークフローの作り方</h1>
+
+    <div class="meta">
+      <strong>事業者：</strong>記事から確認できません<br>
+      <strong>業種：</strong>AIワークフロー自動化ツールの比較・検証記事<br>
+      <strong>規模：</strong>記事から確認できません
+    </div>
+
+    <h2>今回の事例</h2>
+    <p>この記事で扱われているのは、複数のAIワークフロー自動化ツールを使って、同じ業務フローを実際に組み直しながら比較した事例です。面倒だったのは、「次のツールならもっときれいに作れるかも」と乗り換えを繰り返し、半完成の自動化が増えていったことでした。最終的には、用途ごとにツールの向き不向きが違うと整理し、実務で使える構成を見極めています。</p>
+
+    <h2>どんな課題があったのか</h2>
+    <p>AIワークフロー自動化の仕組みを作る際、ツール間の違いが分かりにくく、途中で別ツールへ移るたびに作業が分断されたことが課題でした。例として、新規フォーム送信を受けてスコアリングし、HubSpotへ登録し、適切なSlackチャンネルへ通知するリード振り分けフローを作ろうとしましたが、短時間で終わるはずの作業が何日もかかりました。</p>
+
+    <h2>AIをどう活用したのか</h2>
+    <p>入力</p><p>・新規フォーム送信データ</p><p>・（必要に応じて）顧客情報や過去の履歴</p><p>↓</p><p>AIによる処理</p><p>・入力内容の分類</p><p>・リードのスコアリング</p><p>・条件に応じた振り分け判断</p><p>・必要な情報の要約や整形</p><p>↓</p><p>次のシステム・処理</p><p>・HubSpotへ登録</p><p>・該当するSlackチャンネルへ通知</p><p>・ツールによっては可視化されたワークフロー上で分岐を管理</p><p>↓</p><p>出力</p><p>・HubSpotに整理されたリード情報</p><p>・担当者向けのSlack通知</p><p>・監査や確認に使えるワークフローの可視化やエクスポート</p><p>↓</p><p>人間による確認・最終作業</p><p>・ルールの妥当性確認</p><p>・例外ケースの調整</p><p>・必要なら手動で修正や再実行</p><p>記事で確認できる範囲では、AIは主に「分類」「ルーティング判断」「要約・整形」「連携の自動実行」を担っています。</p>
+
+    <h2>どんな効果があったのか</h2>
+    <p>確認できた効果としては、作業時間の短縮、手作業の削減、導入後の運用しやすさの向上があります。たとえば、n8nでは監査用の追跡や分岐確認がしやすく、Makeでは社内チームが自力でRSSからNotionへのブリーフィングパイプラインを組めたとされています。Bardeenでは、LinkedInプロフィールをCRMへ転記する作業が2時間から4分に短縮された事例がありました。</p>
+
+    <h2>なぜこのAI活用が有効だったのか</h2>
+    <p>有効だった理由は、用途ごとにツールの得意領域が異なるのに、それを同じ基準で比較しようとすると迷子になるからだと考えられます。この記事では、監査性が必要ならn8n、社内の非エンジニア運用ならMake、認証処理を省きたいならComposio、ブラウザ上の作業ならBardeenというように、役割で分ける発想が機能していました。これは事実の整理に加えた分析です。</p>
+
+    <h2>この事例から学べること</h2>
+    <p>・AIワークフローは「何をしたいか」より「どの種類の作業か」で選ぶと失敗しにくい</p><p>・同じ自動化でも、データルーティング、エージェント基盤、ブラウザ操作、単純な委任では適するツールが違う</p><p>・まず1つの業務フローを固定し、ツールごとに同条件で試すと比較しやすい</p><p>・運用で重要なのは機能の多さより、後から見返せること、壊れたときに直しやすいこと、チームが使い続けられること</p>
+
+    <h2>自分で作るなら？・どう応用できる？</h2>
+    <p>1. 問い合わせフォームの自動振り分け</p><p>- データを取得: GoogleフォームやTypeformの回答</p><p>- AIへ渡す: 問い合わせ内容、会社名、緊急度の記述</p><p>- AIで処理: 内容分類、優先度判定、担当部署の推定、要約</p><p>- 出力: Slackの担当チャンネル通知、NotionやHubSpotへの登録</p><p>- 人間が確認: 重要案件だけ最終判断して返信</p><p>2. 営業リードの下処理</p><p>- データを取得: フォーム、CSV、Webサイトの問い合わせ情報</p><p>- AIへ渡す: 会社名、役職、自由記述、流入元</p><p>- AIで処理: 役職や業種の推定、スコアリング、重複チェックの補助</p><p>- 出力: Salesforce/HubSpot/スプレッドシートへ格納、Slack通知</p><p>- 人間が確認: 優先度が高い案件だけ営業担当が確認</p><p>3. 週次リサーチの自動ブリーフィング</p><p>- データを取得: RSS、ニュース、指定サイトの更新情報</p><p>- AIへ渡す: 記事タイトル、本文、メタ情報</p><p>- AIで処理: 要約、カテゴリ分け、重要度判定</p><p>- 出力: Notionページ、Google Docs、メール配信</p><p>- 人間が確認: 配信前に要点と見出しを確認</p><p>4. ブラウザ上の定型転記作業</p><p>- データを取得: Web画面上の顧客プロフィール</p><p>- AIへ渡す: ページ内容、必要項目の抽出対象</p><p>- AIで処理: 必須項目の抽出、転記対象の判断</p><p>- 出力: CRMへの入力、スプレッドシートへの保存</p><p>- 人間が確認: 例外データだけ手動修正</p><p>5. 個人利用: 毎朝の情報収集</p><p>- データを取得: RSS、メール、特定キーワード検索結果</p><p>- AIへ渡す: 収集した本文とタイトル</p><p>- AIで処理: 重複除去、要約、重要度の並べ替え</p><p>- 出力: Notionやメールの朝刊メモ</p><p>- 人間が確認: 重要なものだけ深掘り読む</p>
+
+    <h2>確認できない点・注意点</h2>
+    <p>記事からは、各ツールの厳密な設定方法、使ったモデル、料金、データ保護の実装、運用体制は確認できません。また、AIによる分類やルーティングは誤判定の可能性があるため、顧客対応や営業優先度の決定は人間の確認を残すべきです。Gmail、Slack、CRMなどの連携では権限管理と個人情報の扱いにも注意が必要です。ブラウザ依存の自動化は、ブラウザを開いたままにする必要があるなど、常時稼働の用途には向かない場合があります。</p>
+
+    <h2>参考記事</h2>
+    <p>AI Workflow Automation Tools Are a Mess, Here&#x27;s What I ...</p>
+    <p class="source">
+      <a href="https://dev.to/composiodev/anyone-else-waste-days-switching-between-automation-tools-before-committing-5flp"
+         target="_blank" rel="noopener noreferrer">
+        https://dev.to/composiodev/anyone-else-waste-days-switching-between-automation-tools-before-committing-5flp
+      </a>
+    </p>
+
+    <p class="note">
+      ※この記事は公開されている参考記事をAIで整理・分析したものです。
+      確認できない情報は推測せず、応用アイデアは考察として記載しています。
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">AI Small Business Daily</div>
+</footer>
+</body>
+</html>

@@ -2420,5 +2420,27 @@
       "applicability": 13,
       "reliability": 6
     }
+  },
+  {
+    "date": "2026-12-22",
+    "date_display": "2026.12.22",
+    "company_name": "記事から確認できません",
+    "headline": "フォーム入力を自動で振り分け、HubSpotとSlackへつなぐAIワークフローの作り方",
+    "title": "AI Workflow Automation Tools Are a Mess, Here's What I ...",
+    "url": "https://dev.to/composiodev/anyone-else-waste-days-switching-between-automation-tools-before-committing-5flp",
+    "article_filename": "2026-12-22.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-22.html",
+    "search_query": "\"AI workflow\" automation \"how I\"",
+    "selection_reason": "本文確認の価値が高そうな順で選びました。6は『Follow-up emails / client notes / proposals』と具体的な業務フローが見えており再現性が高そうです。10は見込み客情報→パーソナライズ生成→送付・配信の流れが想像でき、営業/マーケ応用がしやすいです。8はソロプレナー向けに日次の反復業務をAIエージェント化する文脈で、実務ワークフローの具体例が出る可能性が高いです。12は自分の作業を分解してAIワークフロー化する設計手順が主題で、応用可能な実装例が期待できます。1はツール比較寄りですが、本文でアプリ間連携の実務パターンや実装の考え方が得られる可能性があるため補欠として選びました。",
+    "adoption_score": 80,
+    "workflow_signature": "業務トリガー（メール・フォーム・ブラウザ操作）→AIで分類・要約・下書き生成/ルーティング→各種SaaSや担当者へ通知・記録・自動実行",
+    "evaluation_reason": "採用可。本文から、AI workflow automation を「用途ごとにツールを選び分ける」という実務的な整理に落とし込み、実際に複数ツールを同一ワークフローで検証した内容が確認できる。n8n、Make、Zapier、Composio、Claude Cowork、Lindy、Bardeen などについて、何が得意で何が弱いかが具体例つきで説明されており、単なる総論ではない。ワークフローの本質は『業務イベントを受けて、AIで分類/要約/下書き/ルーティングし、適切な実行環境へつなぐ』というもので、メール処理、リード対応、ブラウザ作業、定期調査、社内通知などへ横展開しやすい。再現性も高く、一般的な自動化基盤とLLM APIで構築イメージが持てる。信頼性は、実際に使った経験談としては十分だが、定量的な検証や手順の詳細は限定的なので満点ではない。なお、過去事例にある個別のメール自動化やn8nワークフローと比べると、今回は『ツール選定とカテゴリ分けの実務指針』が主眼で、入力・処理・出力の焦点がやや異なるため、重複としては扱わない。",
+    "score_detail": {
+      "specificity": 21,
+      "reproducibility": 21,
+      "usefulness": 18,
+      "applicability": 14,
+      "reliability": 6
+    }
   }
 ]
