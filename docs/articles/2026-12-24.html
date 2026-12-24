@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIで自動化する前に、CRMと引き継ぎを整える――小規模事業のワークフロー再設計 | AI Small Business Daily</title>
+<meta name="description" content="この記事の主張はシンプルです。AIは壊れた業務を直す道具ではなく、すでにある流れを速くする道具だ、ということです。そのため、まずはCRMの記録、担当者の明確化、引き継ぎ、フォローアップの仕組みを整えないと、AIは混乱を加速させるだけだと説明しています。実例としては、B2Bソフトウェア会社がデモ依頼へ">
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --text: #202124;
+  --sub: #666a70;
+  --line: #dedfd9;
+  --accent: #1f5d50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+a { color: var(--accent); }
+.wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.site-header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+main { padding: 34px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 46px);
+  margin-bottom: 24px;
+}
+.date {
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 20px;
+}
+h2 {
+  font-size: 20px;
+  margin: 38px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+p { margin: 0 0 16px; }
+.meta {
+  padding: 16px 18px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.source {
+  word-break: break-all;
+}
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.article-list li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.article-list li:first-child { border-top: 0; }
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-list a:hover { text-decoration: underline; }
+footer {
+  padding: 30px 0 50px;
+  color: var(--sub);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;">AI SMALL BUSINESS DAILY</a></p>
+    <p class="tagline">仕事や暮らしで真似できる、実践的なAIワークフロー集。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="date">2026.12.24</div>
+    <h1>AIで自動化する前に、CRMと引き継ぎを整える――小規模事業のワークフロー再設計</h1>
+
+    <div class="meta">
+      <strong>事業者：</strong>記事から確認できません（We Are Workingのブログ記事）<br>
+      <strong>業種：</strong>小規模事業向けの業務改善・AI自動化に関する解説記事<br>
+      <strong>規模：</strong>小規模事業（small business）向けと記載されていますが、個別企業の規模は記事から確認できません
+    </div>
+
+    <h2>今回の事例</h2>
+    <p>この記事の主張はシンプルです。AIは壊れた業務を直す道具ではなく、すでにある流れを速くする道具だ、ということです。そのため、まずはCRMの記録、担当者の明確化、引き継ぎ、フォローアップの仕組みを整えないと、AIは混乱を加速させるだけだと説明しています。実例としては、B2Bソフトウェア会社がデモ依頼への返信をAIで自動化しようとする場面が挙げられていますが、記事ではこれは仮想例であり、実在企業の成果事例としては書かれていません。</p>
+
+    <h2>どんな課題があったのか</h2>
+    <p>記事では、小規模事業でよくある課題として、フォローアップ漏れ、担当者不明、CRMメモの不備、引き継ぎの曖昧さ、ツールの分散が挙げられています。これらがある状態でAIを入れると、誤った分類、誤った返信文、誤った担当割り当てが起きやすくなる、という問題提起です。</p>
+
+    <h2>AIをどう活用したのか</h2>
+    <p>記事中の実例は、AIを使ったワークフローの『こうなると危ない』という説明で、実運用の詳細は確認できません。記事から読み取れる構造をそのまま整理すると、次の形です。</p><p>入力</p><p>- リード情報</p><p>- CRMの顧客メモ</p><p>- 問い合わせ種別</p><p>- 既存のフォローアップ状況</p><p>↓</p><p>AIによる処理</p><p>- リードの分類</p><p>- フォローアップ文面の下書き作成</p><p>- 担当者や次アクションの候補提示</p><p>- 情報の要約</p><p>↓</p><p>次のシステム・処理</p><p>- CRMへの記録更新</p><p>- カレンダー案内の送付</p><p>- タスク割り当て</p><p>↓</p><p>出力</p><p>- 返信メール案</p><p>- ルーティング結果</p><p>- フォローアップタスク</p><p>↓</p><p>人間による確認・最終作業</p><p>- 送信前の内容確認</p><p>- 重要顧客かどうかの見極め</p><p>- CRM情報の補完</p><p>- 必要に応じた手動対応</p><p>記事が強調しているのは、AIの担当は『分類・要約・下書き』までで、最終判断と責任は人間側に残すべきだという点です。</p>
+
+    <h2>どんな効果があったのか</h2>
+    <p>記事は個別企業の売上増加やコスト削減の数値を示していません。確認できる効果としては、業務の見える化、フォローアップ漏れの減少、引き継ぎミスの抑制、返信の一貫性向上、AI導入後の混乱回避が挙げられています。</p>
+
+    <h2>なぜこのAI活用が有効だったのか</h2>
+    <p>この記事の考え方が有効なのは、AIを『万能化』せず、先に業務の入力品質を整える設計になっているからです。分析として言えば、AIはデータとルールが明確なほど安定して働くため、CRM記録や担当分担を整えることで、誤分類や誤送信のリスクを下げられます。また、人間の確認点を残すことで、誤った自動化がそのまま顧客接点に流れるのを防げます。</p>
+
+    <h2>この事例から学べること</h2>
+    <p>1. AI導入の前に、まず業務の『誰が・何を・いつまでに』を明文化する。</p><p>2. CRMやメモの品質が低いと、AIは改善ではなく増幅装置になる。</p><p>3. 自動化したいなら、例外処理より先に通常フローを整える。</p><p>4. 送信前確認など、人間のチェックポイントをワークフローに組み込む。</p><p>5. 仕事が散らかっているときほど、AIより先に引き継ぎと記録の標準化が効く。</p>
+
+    <h2>自分で作るなら？・どう応用できる？</h2>
+    <p>仕事での応用案</p><p>1. 問い合わせ対応の下書き作成</p><p>- 入力: 問い合わせ本文、顧客名、過去対応履歴をGoogle SheetsやCRMから取得</p><p>- AI処理: 問い合わせ分類、要点要約、返信文下書き作成</p><p>- 出力: Gmail下書きまたはSlackに送信用メモとして出力</p><p>- 人間確認: 担当者が文面と優先度を確認して送信</p><p>2. リード引き継ぎの自動整備</p><p>- 入力: フォーム送信内容、商談メモ、CRMのステータス</p><p>- AI処理: 業種・温度感・次アクションの分類</p><p>- 出力: CRMの所定項目に追記、担当者へSlack通知</p><p>- 人間確認: 重要案件だけ営業責任者が最終確認</p><p>3. 社内のタスク抜け漏れ防止</p><p>- 入力: 会議メモ、チャット、メールの未対応項目</p><p>- AI処理: タスク抽出、期限候補の整理、担当者推定</p><p>- 出力: NotionやExcelのタスク一覧、期限付きリマインダー</p><p>- 人間確認: 実際の担当と期限を確定</p><p>4. マーケティング運用の整理</p><p>- 入力: キャンペーン案、過去実績、素材一覧</p><p>- AI処理: 進行中タスクの抜け漏れ抽出、告知文下書き生成</p><p>- 出力: Google Sheetsの進行表更新、Slack通知</p><p>- 人間確認: 公開前レビュー</p><p>個人利用の応用案</p><p>1. メール整理</p><p>- 入力: Gmailの未読メール</p><p>- AI処理: 重要度分類、返信要否の要約</p><p>- 出力: 返信優先リスト</p><p>- 人間確認: 自分で返信するものだけ対応</p><p>2. 家事や予定の見える化</p><p>- 入力: 家族の予定、買い物メモ、締切</p><p>- AI処理: 重複や衝突の整理、やることの優先順位付け</p><p>- 出力: GoogleカレンダーやToDoリスト</p><p>- 人間確認: 最終的な予定調整</p><p>実装するなら、ChatGPTやOpenAI APIで要約・分類・下書きを行い、Google SheetsやNotionに保存、ZapierやMakeでSlack・Gmail・カレンダーへ連携する構成が作りやすいです。</p>
+
+    <h2>確認できない点・注意点</h2>
+    <p>記事からは、実際にどのツールを使ったか、どの業務でどれだけ時間短縮できたか、どの会社が導入したかは確認できません。また、この記事の内容は原理・考え方の説明が中心で、実装済みの成功事例ではありません。運用時は、個人情報、顧客情報、契約情報をAIへ渡す範囲に注意が必要です。特にCRMの自動更新や返信文の自動生成は、誤分類・誤送信・情報漏えいのリスクがあるため、人間の確認工程を省かない設計が前提です。</p>
+
+    <h2>参考記事</h2>
+    <p>AI Automation for Small Business: Fix Your Workflows First</p>
+    <p class="source">
+      <a href="https://weareworking.com/blog/ai-automation-small-business-workflows/"
+         target="_blank" rel="noopener noreferrer">
+        https://weareworking.com/blog/ai-automation-small-business-workflows/
+      </a>
+    </p>
+
+    <p class="note">
+      ※この記事は公開されている参考記事をAIで整理・分析したものです。
+      確認できない情報は推測せず、応用アイデアは考察として記載しています。
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">AI Small Business Daily</div>
+</footer>
+</body>
+</html>

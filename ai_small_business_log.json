@@ -2442,5 +2442,27 @@
       "applicability": 14,
       "reliability": 6
     }
+  },
+  {
+    "date": "2026-12-24",
+    "date_display": "2026.12.24",
+    "company_name": "記事から確認できません（We Are Workingのブログ記事）",
+    "headline": "AIで自動化する前に、CRMと引き継ぎを整える――小規模事業のワークフロー再設計",
+    "title": "AI Automation for Small Business: Fix Your Workflows First",
+    "url": "https://weareworking.com/blog/ai-automation-small-business-workflows/",
+    "article_filename": "2026-12-24.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-24.html",
+    "search_query": "\"AI workflow\" small business operations",
+    "selection_reason": "0は実行エージェント/バックエンドAPI系で、本文に入ると具体的な入力→AI処理→出力→外部連携のワークフローが見つかる可能性が高いです。4もAIエージェント構築系で、小規模でも再現しやすい実務フローの例が期待できます。1と2は小規模事業向けのAI自動化ワークフロー記事で、問い合わせ・ルーティング・レビューなど再現性の高い具体例が本文にありそうです。3はRedditですが、学習者向けに実務ワークフローの設計視点や具体例が集まる可能性があり、候補としては残せます。比較記事や一般論の比率が高そうなものは優先度を下げました。",
+    "adoption_score": 84,
+    "workflow_signature": "業務フロー棚卸し・CRM/タスク/連絡の現状→AIで問題点の整理・優先順位付け・改善観点抽出→自動化前の運用整備と人手レビュー",
+    "evaluation_reason": "本文から、AIは『壊れた業務を直接直す』のではなく、導入前にワークフローを整えるための診断・整理に使う方針が具体的に確認できる。入力は業務の現状（CRMの記録、引き継ぎ、フォローアップ、admin/communication習慣）、AIの役割は清掃すべきポイントの特定や改善前提の整理、出力は自動化前に整えるべき手順・所有者・チェックポイントの明確化。これはメール返信自動化そのものではないが、営業、CS、事務、採用、社内運用などへ広く横展開できる構造で、再現性も高い。定量成果や実装手順は薄いものの、実務上の判断基準とチェック観点が明示されており、実用性も十分。重複としては既存事例群の『業務棚卸し→優先度評価→Pilot設計』に近い面はあるが、主眼が『自動化前のワークフロー整備』にある点で完全一致ではない。",
+    "score_detail": {
+      "specificity": 22,
+      "reproducibility": 21,
+      "usefulness": 22,
+      "applicability": 13,
+      "reliability": 6
+    }
   }
 ]
