@@ -2464,5 +2464,27 @@
       "applicability": 13,
       "reliability": 6
     }
+  },
+  {
+    "date": "2026-12-25",
+    "date_display": "2026.12.25",
+    "company_name": "Ergin（記事内では個人名として記載）",
+    "headline": "ExcelとGoogle Sheetsを“手作業のまま使う”AIワークフロー：入力・集計・下書きを自動化する方法",
+    "title": "AI Agent for Excel and Google Sheets: Automate or Replace",
+    "url": "https://ergini.com/use-cases/spreadsheets",
+    "article_filename": "2026-12-25.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-25.html",
+    "search_query": "\"AI workflow\" Excel automation",
+    "selection_reason": "本文を読む価値が高いのは、実務フローが具体的で、小規模でも再現しやすい候補を優先しました。9はExcel/バックオフィス実務でAIと既存ツールをどう組み合わせるかが期待でき、0と2はスプレッドシート業務の自動化という再現性の高い題材です。14は実例ベースで業務改善の具体ワークフローが見つかりそうで、10は中小事業者向けのExcel/スプレッドシート＋GAS自動化として、Gmail/Sheets連携など応用範囲が広い可能性があります。",
+    "adoption_score": 82,
+    "workflow_signature": "Excel/Sheetsの業務データや文書→AIで抽出・整形・下書き生成、例外を人手確認→シート更新や内部ツール登録",
+    "evaluation_reason": "採用価値ありです。本文から、単なる『ExcelをAIで触る』ではなく、(1) PDF・メール・WhatsAppなど外部入力をスプレッドシートに流し込む、(2) スプレッドシートを業務の入力/出力点としてAIが読み書きする、(3) ただしスプレッドシート自体が業務DBになっている場合は小さな内部ツールへ置き換える、という実務上の分岐が確認できます。これは再現可能で、OCR/メール連携/Sheets API/承認フローなど一般的なツールで構成しやすいです。\n\n重複判定でも、既存保存事例の『メール→要約→Sheets記録』『Sheets行→メール送信』『PDF→抽出→Sheets登録』に近い部分はあるものの、本候補は『スプレッドシートを業務の本体として扱うか、周辺自動化に留めるかの判断』『壊れやすいシート運用を内部ツールへ移行する設計』まで含み、入力・処理・後続アクションの焦点が少し異なります。単なる表計算自動化ではなく、運用設計の判断基準として残す価値があります。\n\n減点理由としては、本文がサービス紹介色も強く、個別事例の深掘りや実装手順の詳細は限定的で、定量成果もありません。ただし、実際の適用対象や失敗しやすいパターン、技術的注意点（ヘッダードリフト、値と数式の扱い）まで触れており、信頼性は最低限確保されています。",
+    "score_detail": {
+      "specificity": 21,
+      "reproducibility": 21,
+      "usefulness": 21,
+      "applicability": 13,
+      "reliability": 6
+    }
   }
 ]

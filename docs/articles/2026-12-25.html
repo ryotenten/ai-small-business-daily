@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExcelとGoogle Sheetsを“手作業のまま使う”AIワークフロー：入力・集計・下書きを自動化する方法 | AI Small Business Daily</title>
+<meta name="description" content="この記事で扱うのは、ExcelやGoogle Sheetsそのものを“AIで置き換える”話ではなく、スプレッドシートの周辺で発生する面倒な手作業をAIで減らす使い方です。たとえばPDFやメール、WhatsAppの内容を表に起こしたり、週次レポートの下書きを作ったり、見積書のドラフトを作成したりするケ">
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --text: #202124;
+  --sub: #666a70;
+  --line: #dedfd9;
+  --accent: #1f5d50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+a { color: var(--accent); }
+.wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.site-header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+main { padding: 34px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 46px);
+  margin-bottom: 24px;
+}
+.date {
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 20px;
+}
+h2 {
+  font-size: 20px;
+  margin: 38px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+p { margin: 0 0 16px; }
+.meta {
+  padding: 16px 18px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.source {
+  word-break: break-all;
+}
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.article-list li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.article-list li:first-child { border-top: 0; }
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-list a:hover { text-decoration: underline; }
+footer {
+  padding: 30px 0 50px;
+  color: var(--sub);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;">AI SMALL BUSINESS DAILY</a></p>
+    <p class="tagline">仕事や暮らしで真似できる、実践的なAIワークフロー集。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="date">2026.12.25</div>
+    <h1>ExcelとGoogle Sheetsを“手作業のまま使う”AIワークフロー：入力・集計・下書きを自動化する方法</h1>
+
+    <div class="meta">
+      <strong>事業者：</strong>Ergin（記事内では個人名として記載）<br>
+      <strong>業種：</strong>AI workflow automation／Excel・Google Sheets周辺の業務自動化<br>
+      <strong>規模：</strong>記事から確認できません
+    </div>
+
+    <h2>今回の事例</h2>
+    <p>この記事で扱うのは、ExcelやGoogle Sheetsそのものを“AIで置き換える”話ではなく、スプレッドシートの周辺で発生する面倒な手作業をAIで減らす使い方です。たとえばPDFやメール、WhatsAppの内容を表に起こしたり、週次レポートの下書きを作ったり、見積書のドラフトを作成したりするケースが挙げられています。記事では、スプレッドシートが入力・出力の一部なら自動化が有効だが、スプレッドシート自体が業務の中核データベースになっているなら、別の内部ツール化の方が安全だと整理しています。</p>
+
+    <h2>どんな課題があったのか</h2>
+    <p>記事から確認できる課題は、手作業での転記、毎週同じレポートの作成、PDFやメールからのデータ抽出、Fridayに誰かが編集して壊れたシートの修復、そして複数システムの情報をスプレッドシートにまとめ続ける負担です。特に、見積・注文・請求・レポートのように、内容は似ているが毎回少しずつ違う作業が繰り返されていました。</p>
+
+    <h2>AIをどう活用したのか</h2>
+    <p>入力</p><p>- メール、PDF、WhatsAppの写真、Excel/Google Sheetsのフォーム、社内システムのデータなど</p><p>↓</p><p>AIによる処理</p><p>- 文字認識や文書読み取りで項目を抽出</p><p>- 複数資料の内容を突き合わせて不一致や曖昧箇所を検出</p><p>- 過去のデータやテンプレートを使って下書きを作成</p><p>- 週次KPIの変化要因を要約</p><p>- 不確かな行だけを人間確認に回す</p><p>↓</p><p>次のシステム・処理</p><p>- ExcelやGoogle Sheetsへ書き込み</p><p>- ERP、TMS、WMS、CRM、会計システム、Slack、メールなどへ連携</p><p>- 例外だけ人に渡すレビュー画面や確認フローを通す</p><p>↓</p><p>出力</p><p>- 受注データの下書き</p><p>- 保険ブローカー向けの提出書類ドラフト</p><p>- 週次KPIブリーフ</p><p>- 仕入先請求書からの原価反映</p><p>- 見積書ドラフト</p><p>↓</p><p>人間による確認・最終作業</p><p>- handler、rep、estimator、finance、manager などが内容を確認して送信・承認・修正する</p><p>補足</p><p>- 記事では、Copilot in Excel と Gemini in Sheets は“開いた1つのファイル内”の作業を助ける存在として触れられています。</p><p>- 一方で、複数システムを横断して朝7時にデータをまとめるような用途は、単体の表計算アシスタントだけでは足りないとしています。</p><p>- また、技術向けの注意点として、ExcelはMicrosoft GraphのワークबुकAPI、Google SheetsはSheets APIで読み書きし、列名の変化や数式列の上書きに注意が必要だと述べています。</p>
+
+    <h2>どんな効果があったのか</h2>
+    <p>記事内に売上や削減時間の数値はありません。確認できる効果としては、手入力の削減、週次レポートや見積ドラフト作成の省力化、疑わしい行だけを人に回すことで確認対象を絞る運用、そして“成功したのに実際は何もしていない”自動化の再発防止が挙げられます。</p>
+
+    <h2>なぜこのAI活用が有効だったのか</h2>
+    <p>分析すると、このワークフローが有効なのは、AIに“全部を任せる”のではなく、抽出・分類・下書き・例外抽出を担当させ、人間が最終確認する形にしているからです。また、スプレッドシートを業務の中心に置いたまま、周辺の転記や整形だけを自動化しているため、既存の運用を大きく崩さず導入しやすい構造になっています。さらに、列ヘッダーの変化や数式の上書きなど、壊れやすいポイントを先に警戒している点も実用的です。</p>
+
+    <h2>この事例から学べること</h2>
+    <p>- AIは“表そのもの”より、“表に入る前後の面倒”に効く。</p><p>- 1件ずつの判断より、似た作業の繰り返しに向く。</p><p>- 例外だけ人間に戻す設計にすると、精度と運用負荷のバランスが取りやすい。</p><p>- スプレッドシートが単なる帳票ではなく中核DBなら、無理に周辺自動化するより専用ツール化を検討した方がよい。</p><p>- 列名変更、数式列、重複書き込みは事故の原因なので、最初から保護設計が必要。</p>
+
+    <h2>自分で作るなら？・どう応用できる？</h2>
+    <p>1. 受信箱→表への転記自動化</p><p>- データ取得: GmailやOutlookで受けたPDF、CSV、画像添付</p><p>- AIへ渡す: OCR＋項目抽出プロンプト</p><p>- AIで処理: 顧客名、日付、数量、金額、備考を抽出し、曖昧な項目にフラグを付ける</p><p>- 保存: Google SheetsまたはExcelの入力用シートに追記</p><p>- 通知: Slackやメールで「要確認行だけ」送る</p><p>- 人間確認: 担当者がフラグ付き行を見て修正・確定</p><p>2. 週次レポートの自動下書き</p><p>- データ取得: Google Sheets/BigQuery/CSVから売上、問い合わせ数、CV、在庫などを取得</p><p>- AIへ渡す: 前週比・前年差・異常値の集計結果</p><p>- AIで処理: 変動要因の要約、コメント案の生成</p><p>- 出力: Notion、Google Docs、Slack、メールの下書き</p><p>- 人間確認: 事業責任者が表現と数値を確認して送信</p><p>3. 見積・提案書のドラフト作成</p><p>- データ取得: 過去案件の見積表、商品マスタ、料金表、問い合わせフォーム</p><p>- AIへ渡す: 類似案件検索結果と要件文</p><p>- AIで処理: 近い案件を参照して見積項目を下書き</p><p>- 保存: Excel/Google Sheetsの見積テンプレートに出力</p><p>- 人間確認: 営業担当が最終価格と条件を調整</p><p>4. 例外だけ人に回す請求・注文処理</p><p>- データ取得: 注文メール、PDF、写真、フォーム入力</p><p>- AIへ渡す: ルール表と既存マスタ</p><p>- AIで処理: 正常行は自動登録、曖昧な行だけ「不一致」として抽出</p><p>- 出力: ERP用の下書きCSV、確認リスト</p><p>- 人間確認: 例外だけ処理して本登録</p><p>個人利用の例</p><p>- 家計簿: レシート画像→OCR→カテゴリ推定→Google Sheets保存→月末に支出コメントを自動下書き</p><p>- 旅行計画: 予約メールやPDF→日程・金額・場所を抽出→スプレッドシートに一覧化→未確定項目だけ自分で確認</p><p>- 資格学習: 問題集の記録→正誤と弱点を集計→次週の学習計画をAIが下書き</p>
+
+    <h2>確認できない点・注意点</h2>
+    <p>- 記事から企業名の詳細、会社規模、導入時期、削減時間、売上効果は確認できません。</p><p>- 実運用では、列名の変更やシート構造の変更で誤書き込みが起こり得るため、ヘッダー検証が必要です。</p><p>- 数式列や計算列へ誤って書き込むと、元のロジックを壊す恐れがあります。</p><p>- PDFや画像の読み取りは誤認識があり得るため、金額・日付・数量は人間確認が必須です。</p><p>- 個人情報、契約情報、顧客データを扱う場合は、AIに渡す範囲を最小化し、アクセス権限と監査ログを用意すべきです。</p><p>- 記事でも、スプレッドシートが“業務のデータベース本体”なら、周辺自動化より内部ツール化の方が安全だと示されています。</p>
+
+    <h2>参考記事</h2>
+    <p>AI Agent for Excel and Google Sheets: Automate or Replace</p>
+    <p class="source">
+      <a href="https://ergini.com/use-cases/spreadsheets"
+         target="_blank" rel="noopener noreferrer">
+        https://ergini.com/use-cases/spreadsheets
+      </a>
+    </p>
+
+    <p class="note">
+      ※この記事は公開されている参考記事をAIで整理・分析したものです。
+      確認できない情報は推測せず、応用アイデアは考察として記載しています。
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">AI Small Business Daily</div>
+</footer>
+</body>
+</html>
