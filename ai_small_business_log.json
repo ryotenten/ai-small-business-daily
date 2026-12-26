@@ -2486,5 +2486,27 @@
       "applicability": 13,
       "reliability": 6
     }
+  },
+  {
+    "date": "2026-12-26",
+    "date_display": "2026.12.26",
+    "company_name": "記事から確認できません",
+    "headline": "ChatGPTで日課の予定を立て、ZapierでOutlookに自動登録する朝の計画ワークフロー",
+    "title": "From ChatGPT Prototype to Real AI Assistant",
+    "url": "https://dev.to/fourixai/from-chatgpt-prototype-to-real-ai-assistant-how-i-automated-my-daily-planning-1ebi",
+    "article_filename": "2026-12-26.html",
+    "article_url": "https://ryotenten.github.io/ai-small-business-daily/articles/2026-12-26.html",
+    "search_query": "\"I automated\" ChatGPT workflow",
+    "selection_reason": "本文を読む価値が高い順で選びました。0は『日次計画』をChatGPT+Zapierで自動化する個人向けの再現性が高い事例で、入力→AI処理→出力→人の確認が想像しやすいです。3はn8n+ChatGPTでフリーランス業務をまとめた実例で、メール・タスク・記録など複数ツール連携の具体ワークフローが期待できます。1は物流のデータ入力業務をAIで処理した実体験で、OCR/分類/台帳化など実務再現の示唆がありそうです。12は『仕事の80%をChatGPTで自動化』とあり、提案書・フォローアップ・ノート整理など応用範囲が広そうです。8は一般論寄りですが、実務で役立つ具体ワークフローの収集という目的に合い、他の実例の掘り起こし元として本文確認の価値があります。",
+    "adoption_score": 82,
+    "workflow_signature": "日次の予定・タスク入力→AIで優先順位付け・時間配分→カレンダーイベント作成・更新",
+    "evaluation_reason": "本文から、日次タスクをChatGPTで計画し、Zapier経由でOutlookカレンダーへ自動反映する具体的な流れが確認できる。入力は毎日のタスクとスケジュール条件、AIの役割は優先順位付け・時間割当・ICS生成相当、出力はカレンダー登録で、個人利用から業務予定調整まで横展開しやすい。一般的なChatGPT＋Zapier＋カレンダーで再現可能で、10分の手作業を30秒程度に短縮する実用性も高い。過去事例にはメール起点や会議要約起点の自動化は多いが、『日次の予定・タスクをAIで組み、カレンダーに落とす』構造は入力・処理・出力がやや異なり、重複としては扱わない。信頼性は記事本文に実際の運用経験と手順がある一方、定量成果や検証の厳密さは限定的なので満点ではない。",
+    "score_detail": {
+      "specificity": 21,
+      "reproducibility": 22,
+      "usefulness": 20,
+      "applicability": 14,
+      "reliability": 5
+    }
   }
 ]

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPTで日課の予定を立て、ZapierでOutlookに自動登録する朝の計画ワークフロー | AI Small Business Daily</title>
+<meta name="description" content="元記事の投稿者は、ChatGPTでその日の理想的な予定を作れても、毎朝同じプロンプトを探し、今日のタスクを貼り直し、Outlookのカレンダーに手作業で取り込む必要がありました。そこで、ChatGPTに「考えさせる役割」を残し、ZapierでOutlookへの登録を自動化する形に変え、日々の予定作成">
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --text: #202124;
+  --sub: #666a70;
+  --line: #dedfd9;
+  --accent: #1f5d50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.9;
+}
+a { color: var(--accent); }
+.wrap {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+}
+.site-header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+.tagline {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+main { padding: 34px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(22px, 5vw, 46px);
+  margin-bottom: 24px;
+}
+.date {
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.35;
+  margin: 12px 0 20px;
+}
+h2 {
+  font-size: 20px;
+  margin: 38px 0 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+p { margin: 0 0 16px; }
+.meta {
+  padding: 16px 18px;
+  background: #f8f8f5;
+  border-radius: 10px;
+  margin: 22px 0;
+  font-size: 14px;
+}
+.note {
+  color: var(--sub);
+  font-size: 14px;
+}
+.source {
+  word-break: break-all;
+}
+.article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.article-list li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.article-list li:first-child { border-top: 0; }
+.article-list a {
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.article-list a:hover { text-decoration: underline; }
+footer {
+  padding: 30px 0 50px;
+  color: var(--sub);
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="../index.html" style="text-decoration:none;color:inherit;">AI SMALL BUSINESS DAILY</a></p>
+    <p class="tagline">仕事や暮らしで真似できる、実践的なAIワークフロー集。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="date">2026.12.26</div>
+    <h1>ChatGPTで日課の予定を立て、ZapierでOutlookに自動登録する朝の計画ワークフロー</h1>
+
+    <div class="meta">
+      <strong>事業者：</strong>記事から確認できません<br>
+      <strong>業種：</strong>個人の毎日の予定管理・カレンダー自動化<br>
+      <strong>規模：</strong>記事から確認できません
+    </div>
+
+    <h2>今回の事例</h2>
+    <p>元記事の投稿者は、ChatGPTでその日の理想的な予定を作れても、毎朝同じプロンプトを探し、今日のタスクを貼り直し、Outlookのカレンダーに手作業で取り込む必要がありました。そこで、ChatGPTに「考えさせる役割」を残し、ZapierでOutlookへの登録を自動化する形に変え、日々の予定作成を手間のかかる作業から短い入力で済むワークフローへ変えています。</p>
+
+    <h2>どんな課題があったのか</h2>
+    <p>AI導入前は、毎朝の予定作成に手作業が多く、ChatGPTで作ったカレンダー情報をダウンロードしてOutlookへ取り込む必要がありました。記事では、古い会話履歴からプロンプトを探すこと、今日のタスクを追記すること、Outlookコネクタを毎回有効にすること、ICSファイルを保存して重複しないようにインポートすることが負担だったと述べています。</p>
+
+    <h2>AIをどう活用したのか</h2>
+    <p>入力</p><p>↓</p><p>その日のタスク、優先順位、予定の制約をChatGPTのカスタムGPTに入力</p><p>↓</p><p>AIによる処理</p><p>ChatGPTが優先順位や時間配分を考え、会議や作業を並べた日程案を作成。記事では、休憩や移動時間も考慮した整った予定を生成していました。</p><p>↓</p><p>次のシステム・処理</p><p>ZapierがChatGPTの出力を受け取り、Outlookカレンダーにイベントを作成・更新</p><p>↓</p><p>出力</p><p>Outlookに予定が自動反映される</p><p>↓</p><p>人間による確認・最終作業</p><p>投稿者が内容を確認し、必要に応じて使う。記事からは、最終確認をどう行っているかの詳細までは確認できません。</p><p>AIが担当しているのは、予定の組み立て、優先順位の整理、時間の配分、フォーマット化です。Zapierは、実際の登録作業という「実行」の部分を担当しています。</p>
+
+    <h2>どんな効果があったのか</h2>
+    <p>売上などの直接的な成果は記事から確認できません。確認できる効果としては、毎朝の予定作成が約10分の手作業から、30秒程度の入力で済む形に変わったこと、古いチャットを探す手間がなくなったこと、Outlookへの手動インポートが不要になったこと、予定への信頼感が上がったことが挙げられます。</p>
+
+    <h2>なぜこのAI活用が有効だったのか</h2>
+    <p>有効だった理由は、AIに「考える作業」を任せ、Zapierに「登録する作業」を任せた点にあります。これは元記事の事実に基づく整理ですが、分析として言えば、LLM単体では苦手な永続性・連携・実行を自動化基盤が補うことで、AIの強みを実務の形に落とし込めたからです。</p>
+
+    <h2>この事例から学べること</h2>
+    <p>この事例の再利用可能なポイントは、AIに全部をやらせるのではなく、判断と実行を分けることです。人が毎回やっていた「考える前処理」をAIに、毎回同じツールへ入れる「転記」を自動化ツールに任せると、定着しやすいワークフローになります。また、プロンプトやルールを毎回探すのではなく、再利用できる形に固定すると、日々の運用が安定します。</p>
+
+    <h2>自分で作るなら？・どう応用できる？</h2>
+    <p>仕事での応用案</p><p>1. 会議調整の自動化</p><p>- データを取得: 今日の空き時間、会議依頼、参加者の優先度をGoogle Sheetsやカレンダーから取得</p><p>- AIへ渡す: ChatGPTまたはOpenAI APIに「優先度、所要時間、移動時間、空き枠」を入力</p><p>- AIで処理: 会議の並べ替え、バッファ確保、候補時間の生成</p><p>- 出力先: Outlook/Google CalendarへZapierやMakeで登録</p><p>- 人間の作業: 最終的に重複や例外を確認して承認</p><p>2. 毎朝のタスク整理</p><p>- データを取得: Todoist、Notion、Trello、メールの未処理タスク</p><p>- AIへ渡す: 今日中にやるべきこと、締切、所要時間、重要度</p><p>- AIで処理: 優先順位付け、午前/午後の割り振り、休憩挿入</p><p>- 出力先: Excel、Google Sheets、Notionの今日の予定表</p><p>- 人間の作業: その日の体調や突発対応に合わせて調整</p><p>3. 営業・問い合わせ対応の下書き</p><p>- データを取得: 問い合わせ本文、顧客情報、過去の対応履歴</p><p>- AIへ渡す: 目的、要点、トーン、返信の制約</p><p>- AIで処理: 要約、返信案の作成、分類</p><p>- 出力先: Gmail下書き、Slack通知、CRMメモ</p><p>- 人間の作業: 送信前に事実確認と表現確認</p><p>4. コンテンツ制作の段取り</p><p>- データを取得: アイデアメモ、過去記事、検索メモ</p><p>- AIへ渡す: 目的、読者、締切、見出し案</p><p>- AIで処理: 構成案作成、抜け漏れ確認、要点整理</p><p>- 出力先: Notion、Google Docs、タスク管理ツール</p><p>- 人間の作業: 最終編集と事実確認</p><p>個人利用の応用案</p><p>1. 家事の週次計画</p><p>- データを取得: その週の予定、買い物リスト、天気予報</p><p>- AIへ渡す: 作業可能時間、優先家事、制約条件</p><p>- AIで処理: 料理・洗濯・掃除の割り振り</p><p>- 出力先: Google Calendarや家族共有カレンダー</p><p>- 人間の作業: 実行可能性を見て微調整</p><p>2. 旅行の行程作成</p><p>- データを取得: 宿泊先、移動時間、行きたい場所、営業時間</p><p>- AIへ渡す: 目的、予算、移動制約</p><p>- AIで処理: 日別の行程案、無理のない時間配分</p><p>- 出力先: メモアプリやカレンダー</p><p>- 人間の作業: 予約状況と照合して確認</p>
+
+    <h2>確認できない点・注意点</h2>
+    <p>記事からは、Zapierの具体的な設定手順、使ったGPTのプロンプト全文、Outlookとの連携方法、最終確認の運用ルールまでは確認できません。AIが作った予定は、優先順位の解釈ミスや時間見積もりの誤りが起こり得るため、人間の確認が必要です。また、予定やタスクには個人情報や業務上の機密が含まれる可能性があるため、外部サービスへ渡す範囲には注意が必要です。カレンダー登録の重複、タイムゾーン、祝日、例外予定なども自動化時の注意点です。</p>
+
+    <h2>参考記事</h2>
+    <p>From ChatGPT Prototype to Real AI Assistant</p>
+    <p class="source">
+      <a href="https://dev.to/fourixai/from-chatgpt-prototype-to-real-ai-assistant-how-i-automated-my-daily-planning-1ebi"
+         target="_blank" rel="noopener noreferrer">
+        https://dev.to/fourixai/from-chatgpt-prototype-to-real-ai-assistant-how-i-automated-my-daily-planning-1ebi
+      </a>
+    </p>
+
+    <p class="note">
+      ※この記事は公開されている参考記事をAIで整理・分析したものです。
+      確認できない情報は推測せず、応用アイデアは考察として記載しています。
+    </p>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">AI Small Business Daily</div>
+</footer>
+</body>
+</html>
